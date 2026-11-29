@@ -109,7 +109,7 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
             return
         
 
-achat_plante()
+
 
 
 
