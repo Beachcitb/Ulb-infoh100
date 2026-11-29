@@ -19,13 +19,15 @@ def sécheresse(nb_eau:int):
         print("Une période de sécheresse vous fait perdre",pertes,"unité(s) d'eau")
     return nb_eau
   
-def pluie(nb_eau:int,nb_réservoir_eau:int):
+def pluie(nb_eau:int,nb_réservoir_eau:int,nb_réservoir_eau_amélioré:int):
     """fonction qui détérmine l'impacte d'une pluie sur le nb_eau en fonction de la difficulté et du nb de reservoir d'eau (batiment) construit"""
-    gain=random.randint(10,30-2*difficulté) #on gagne une quantité d'eau selon la difficulté
+    gain=random.randint(10,30-2*difficulté) + 10*nb_réservoir_eau_amélioré #on gagne une quantité d'eau selon la difficulté
     nb_eau=nb_eau+gain+(gain//2)*nb_réservoir_eau #la pluie apporte un certain gain et si construit chaque reservoir va aussi rapporter la moitié
     print("Une forte pluie vous apporte",gain+(gain//2)*nb_réservoir_eau,"unité(s) d'eau")
     if nb_réservoir_eau >=1:
         print("Les réservoirs d'eau vous ont permis de récupérer",(gain//2)*nb_réservoir_eau,"unité(s) d'eau de plus")
+    if nb_réservoir_eau_amélioré >=1:
+        print("Les améliorations des réservoirs d'eau vous ont permis de récupérer",10*nb_réservoir_eau_amélioré,"unité(s) d'eau de plus")
     return nb_eau
 
 def achat_engrais(nb_or:int,nb_engrais:int):
@@ -55,19 +57,19 @@ def destruction(nb_or_initial:int,nb_engrais_initial:int,nb_eau_initial:int):
     return nb_or,nb_engrais,nb_eau,nb_réservoir_eau
     
     
-def events(nb_or:int,nb_engrais:int,nb_eau:int,nb_réservoir_eau:int):
+def events(nb_or:int,nb_engrais:int,nb_eau:int,nb_réservoir_eau:int,nb_réservoir_eau_amélioré:int):
     """fonction qui détérmine quand et quel événement va apparaître"""
     apparition_événement=random.randint(1,3)
     if apparition_événement==1: #Une chance sur trois qu'un événément se produise à un tour
         quel_événement=random.randint(1,2) #On va changer le deuxieme terme en fonction du nombre d'événements que l'on a
         if quel_événement==1:
             nb_eau = sécheresse(nb_eau)
-            return nb_or,nb_engrais,nb_eau,nb_réservoir_eau
+            return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
         elif quel_événement==2:
-            nb_eau = pluie(nb_eau,nb_réservoir_eau)
-            return nb_or,nb_engrais,nb_eau,nb_réservoir_eau
+            nb_eau = pluie(nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré)
+            return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
     elif apparition_événement==2: #Une chance sur trois que le joueur soit proposé d'acheter de l'engrais
         nb_or,nb_engrais=achat_engrais(nb_or,nb_engrais)
-        return nb_or,nb_engrais,nb_eau,nb_réservoir_eau
+        return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
     elif apparition_événement==3: #renvoit les paramètres inchangés si aucun événement
-        return nb_or,nb_engrais,nb_eau,nb_réservoir_eau
+        return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
