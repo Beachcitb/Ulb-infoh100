@@ -2,10 +2,10 @@
 import random
 import json
 
-with open("ressources.json","r") as info:
+with open("ressources.json","r",encoding="utf-8") as info:
     liste_données=json.load(info)
 
-difficulté=liste_données["difficulty"]
+difficulté=liste_données["difficulté"]
 
 def sécheresse(nb_eau:int):
     """fonction qui détérmine les pertes du à la sécheresse selon la difficulté"""
