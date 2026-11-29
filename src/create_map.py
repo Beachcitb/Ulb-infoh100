@@ -49,3 +49,6 @@ def afficher_map(Map:list):
             ligne += Map[i][j] + "  "#double espace nécéssaire car permet de garder un alignement avec les chiffres des pos
         print(ligne.rstrip())
         ligne = ""
+
+def poser_bat(Map:list,bat:str):
+    pass
