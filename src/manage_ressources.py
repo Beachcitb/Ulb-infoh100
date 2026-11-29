@@ -2,10 +2,11 @@
 import random
 import json
 
-with open("ressources.json","r") as info:
+
+with open("ressources.json","r",encoding="utf-8") as info:
     liste_données=json.load(info)
 
-difficulté=liste_données["difficulty"]
+difficulté=liste_données["difficulté"]
 
 
 def manage_or(nb_or:int,tour:int):
