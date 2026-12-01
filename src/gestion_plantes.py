@@ -12,6 +12,6 @@ def affichage_plantes(plantes:dict,plantes_vie:dict,Map:list):
       Map[x][y] == "\033[31m" + plantes[i] + "\033[0m"
     else:
       x,y = i
-      Map[y][x] == plantes[i] 
+      Map[x][y] == plantes[i] 
     create_map.afficher_map(Map)
 affichage_plantes({(2,2):"a"},{(2,2):(False,0,False)},create_map.create_map())
