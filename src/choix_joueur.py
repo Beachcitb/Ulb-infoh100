@@ -11,6 +11,7 @@ def action_selectionner(choix:str):
         case "$":#achat 
             return 2
         case "b":#batiments
+            choix_achat()
             return "batiment"
         case "a":#actions
             selection_action()
