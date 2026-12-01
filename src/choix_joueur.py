@@ -1,6 +1,6 @@
 import ui
-
-import ui
+import gestion_plantes
+import create_map #juste tempo pour les test
 
 def action_selectionner(choix:str):
     """performe une fonction spécifique ex constuire un batiment etc.. en fonction du choix du joueur"""
@@ -9,12 +9,12 @@ def action_selectionner(choix:str):
         case "f":#fin de partie
             return 0
         case "$":#achat 
-            return 1
+            return 2
         case "b":#batiments
-            return 1
+            return "batiment"
         case "a":#actions
             selection_action()
-            return 0
+            return 2
         case "s":#stop du tour
             return 1
         case _:
@@ -38,22 +38,89 @@ def selection_action():
             print("choix invalide.")
             selection_action()
 
-def planter(Map:list,nb_aubergine,nb_courgette,nb_chou):
-    """plante les plantes"""
+def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,pos_or:list,plantes:dict,pos_bat:list,plantes_vie:dict):
+    """plante les plantes,retourne un dic avec les postions , leurs durée de vie et la lettre correspondante a leurs identifications"""
     print("choisissez le nombre de plante a planter (planter coute 1 énergie)")
-    choix = input( "'a' aubergine ,'c' courgette , 'h' chou ")
+    choix = input( "'a' aubergine ,'c' courgette , 'h' chou : ")
+    nb = -1
+    pos = []
+    height = len(Map)
+    length = len(Map[0])
+    while nb < 1 or not(isinstance(nb,int)):
+        try :
+            nb = int(input("entrez le nombre de plante a planter: "))
+        except TypeError:
+            print("valeur invalide")
+    if nb > nb_energie:
+        print("vous n'avez pas assez d'énergie")
+        return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
     match choix:
         case "a":
-            pass
+            print("entrez les positions celon les valeurs x et y des postions ou planter.")
+            for i in range(nb):
+                try:
+                    choix_x = int(input("entrez la valeur en x(int) : "))
+                    choix_y = int(input("entrez la valeur en y(int) : "))
+                    if (choix_x,choix_y) in pos or (choix_x,choix_y) in pos_baie or (choix_x,choix_y) in pos_or or (choix_x,choix_y) in pos_bat or choix_x >= length or choix_y >= height or choix_x < 0 or choix_y < 0:#on ne peut pas planter des plantes sur de l'or ou des baies ou des batiments ,mais on peut sur d'autre plantes
+                        print("valeur impossible , elle sera ignorée")
+                        nb -= 1
+                    else:
+                        pos.append(tuple((choix_x,choix_y)))
+                except TypeError:
+                     print("vous avez entrer de mauvaise valeur , veuiller refaire l'étape.")
+                     return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
+            nb_energie -= nb
+            for i in pos:
+                """variation des dictionnaires"""
+                plantes[i] = "a"
+                plantes_vie[i] = tuple((False,0,False))#si il faut l'arrose, le nb de tour qu'elle existe,si il faut la cultiver
+
         case "c":
-            pass
+            print("entrez les positions celon les valeurs x et y des postions ou planter.")
+            for i in range(nb):
+                try:
+                    choix_x = int(input("entrez la valeur en x(int) : "))
+                    choix_y = int(input("entrez la valeur en y(int) : "))
+                    if (choix_x,choix_y) in pos or (choix_x,choix_y) in pos_baie or (choix_x,choix_y) in pos_or or (choix_x,choix_y) in pos_bat or choix_x >= length or choix_y >= height or choix_x < 0 or choix_y < 0:#on ne peut pas planter des plantes sur de l'or ou des baies ou des batiments ,mais on peut sur d'autre plantes
+                        print("valeur impossible , elle sera ignorée")
+                        nb -= 1
+                    else:
+                        pos.append(tuple((choix_x,choix_y)))
+                except TypeError:
+                    print("vous avez entrer de mauvaise valeur , veuiller refaire l'étape.")
+                    return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
+            nb_energie -= nb
+            for i in pos:
+                """variation des dictionnaires"""
+                plantes[i] = "c"
+                plantes_vie[i] = tuple((False,0,False))#si il faut l'arrose, le nb de tour qu'elle existe,si il faut la cultiver
+
         case "h":
-            pass
+            print("entrez les positions celon les valeurs x et y des postions ou planter.")
+            for i in range(nb):
+                try:
+                    choix_x = int(input("entrez la valeur en x(int) : "))
+                    choix_y = int(input("entrez la valeur en y(int) : "))
+                    if (choix_x,choix_y) in pos or (choix_x,choix_y) in pos_baie or (choix_x,choix_y) in pos_or or (choix_x,choix_y) in pos_bat or choix_x >= length or choix_y >= height or choix_x < 0 or choix_y < 0:#on ne peut pas planter des plantes sur de l'or ou des baies ou des batiments ,mais on peut sur d'autre plantes
+                        print("valeur impossible , elle sera ignorée")
+                        nb -= 1
+                    else:
+                        pos.append(tuple((choix_x,choix_y)))
+                except TypeError:
+                    print("vous avez entrer de mauvaise valeur , veuiller refaire l'étape.")
+                    return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
+            nb_energie -= nb
+            for i in pos:
+                """variation des dictionnaires"""
+                plantes[i] = "h"
+                plantes_vie[i] = tuple((False,0,False))#si il faut l'arrose, le nb de tour qu'elle existe,si il faut la cultiver
+
         case _:
             print("choix invalide")
-            planter()
+            return Map, nb_energie, nb_aubergine, nb_courgette, nb_chou, pos_baie, pos_or, plantes, plantes_vie
 
-
+planter(create_map.create_map(),10,2,0,0,[()],[()],{},[()],{})
+    
 def arroser():
     pass
 def cultiver():
@@ -66,50 +133,52 @@ def choix_achat():
     pass
 def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
     """propose différent type de plante avec différente propriété"""
-    print("choisis la plante à acheter:  \n -courgette :  \"c \" , 1 0r d'achat ,arroser tous les 2 tours ,3 or à la fin aprés l'avoir cultiver au 5 éme tour \n -choux:  \" h \"  2 Or arroser tous les tours, disponible pour cultiver après trois tour,5 or  \n - aubergine : \" a \"  3 or , pas d'eau nécéssaire , cultivable après 5 tours et gagne 4 or  \n - haricot magique , effet inconnu,lettre de selection inconnu,100 or   \n")
+    print("choisis la plante à acheter:  \n -courgette :  \"c \" , 1 0r d'achat ,arroser tous les 2 tours ,3 or à la fin aprés l'avoir cultiver au 5 éme tour \n -choux:  \" h \"  2 Or arroser tous les tours, disponible pour cultiver après trois tour,5 or  \n -aubergine : \" a \"  3 or , pas d'eau nécéssaire , cultivable après 5 tours et gagne 4 or  \n -haricot magique , effet inconnu,lettre de selection inconnu,100 or   \n")
     
     choix = input("faite votre choix : ")
     try :
         nb = int(input("nombre a acheter : "))
-    except :
+    except TypeError:
         print("vous avez manquer de respect au magasinier , il n'a pas aimer et vous a virer")
-        return
+        return nb_or,nb_aubegine,nb_courgette,nb_chou
     if nb < 0 :
         print("il est temps de ce reposer")
-        return
+        return nb_or,nb_aubegine,nb_courgette,nb_chou
     match choix :
         case "c":
             if nb_or < nb:
                 print("vous ne posséder pas les fonds nécéssaire, le magisiner c'est énerver et vous a virer")
-                return
+                return nb_or,nb_aubegine,nb_courgette,nb_chou
             nb_or -= nb
             print(" or restant :",nb_or)
             nb_courgette += nb
+            return nb_or,nb_aubergine,nb_courgette,nb_chou
         case "a":
             if nb_or < nb*3:
                 print("vous ne posséder pas les fonds , dégagez.")
-                return
+                return nb_or,nb_aubegine,nb_courgette,nb_chou
             nb_or -= nb*3
             print(" or restant :",nb_or)
-            nb_courgette += nb
+            nb_aubergine += nb
+            return nb_or,nb_aubergine,nb_courgette,nb_chou
         case "h":
             if nb_or < nb*2:
                 print("plein d'éspoire mais pauvre,aurrevoir")
-                return
+                return nb_or,nb_aubegine,nb_courgette,nb_chou
             nb_or -= nb*2
             print(" or resant :",nb_or)
             nb_chou += nb
+            return nb_or,nb_aubergine,nb_courgette,nb_chou
         case "j":
             if nb_or < 100:
                 print("vous avez trouvez la lettre mais vous ne posséder pas les fonds")
                 return
             print("bravo , vous avez acquérit l'haricot magique , après avoir planter l'haricot et attendu le lendemain rien ne ce passe . Vous décider donc d'attendre 2 semaines , une pousse ridicule mais normal de haricot pousse , vous avez été arnaqué. de colére vous détruiser la pousse.")
-        case "_":
+            return nb_or-100,nb_aubergine,nb_courgette,nb_chou
+        case _:
             print("on n'a pas ce qeu vous demander monsieur , revenez plus tard ")
-            return
+            return nb_or,nb_aubegine,nb_courgette,nb_chou
         
-
-
 
 
 
