@@ -6,10 +6,10 @@ def affichage_plantes(plantes:dict,plantes_vie:dict,Map:list):
     arroser,tour,cutivable = plantes_vie[i]
     if arroser == True:
       x,y = i
-      Map[y][x] == "\033[33m" + plantes[i] + "\033[0m"
+      Map[x][y] == "\033[33m" + plantes[i] + "\033[0m"
     elif cutivable == True:
       x,y = i
-      Map[y][x] == "\033[31m" + plantes[i] + "\033[0m"
+      Map[x][y] == "\033[31m" + plantes[i] + "\033[0m"
     else:
       x,y = i
       Map[y][x] == plantes[i] 
