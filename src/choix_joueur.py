@@ -1,7 +1,7 @@
 import ui
 import gestion_plantes
 import create_map #juste tempo pour les test
-
+"""note générale de conception : si des valeurs invalides sont rentrer elle seront ignorée ou stopperont l'action du joueur, comme ca il peut arreter l'action si il a fait une fausse manip,donc j'utilise des for loop et non des while"""
 def action_selectionner(choix:str):
     """performe une fonction spécifique ex constuire un batiment etc.. en fonction du choix du joueur"""
     """si la fonction retourne 0 cela veut dire que c'est un arret brutal"""
@@ -30,7 +30,7 @@ def selection_action():
         case "a":
             arroser()
         case "p":
-            planter()
+            planter()#maque l'appel des paramètres
         case "c":
             cultiver()
         case "m":
@@ -50,7 +50,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,
     while nb < 1 or not(isinstance(nb,int)):
         try :
             nb = int(input("entrez le nombre de plante a planter: "))
-        except TypeError:
+        except:
             print("valeur invalide")
     if nb > nb_energie:
         print("vous n'avez pas assez d'énergie")
@@ -67,7 +67,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,
                         nb -= 1
                     else:
                         pos.append(tuple((choix_x,choix_y)))
-                except TypeError:
+                except:
                      print("vous avez entrer de mauvaise valeur , veuiller refaire l'étape.")
                      return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
             nb_energie -= nb
@@ -87,7 +87,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,
                         nb -= 1
                     else:
                         pos.append(tuple((choix_x,choix_y)))
-                except TypeError:
+                except:
                     print("vous avez entrer de mauvaise valeur , veuiller refaire l'étape.")
                     return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
             nb_energie -= nb
@@ -107,7 +107,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,
                         nb -= 1
                     else:
                         pos.append(tuple((choix_x,choix_y)))
-                except TypeError:
+                except:
                     print("vous avez entrer de mauvaise valeur , veuiller refaire l'étape.")
                     return Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie,pos_or,plantes,plantes_vie
             nb_energie -= nb
@@ -122,9 +122,34 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,
 
 planter(create_map.create_map(),10,2,0,0,[()],[()],{},[()],{})
     
-def arroser():
-    pass
-def cultiver():
+def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
+    """remet la valeur de arrose a False"""
+    nb_plante = -1
+    while nb_plante < 0 or not(isinstance(nb_plante,int)):
+        try :
+            nb_plante = int(input("entrer le nombre de plante a arroser :"))
+        except :
+            print("valeur invalide")
+    if nb_plante > nb_eau or nb_plante > nb_energie:
+        print("vous n'avez pas assez d'eau ou d'energie")
+        return plantes,plantes_vie,nb_eau,nb_energie
+    for i in range(nb_plante):
+        try :
+            x = int(input("entrer la valeur x : "))
+            y = int(input("entrer la valeur y : "))
+            if (x,y) in plantes.keys():
+                #on peut arroser une plante deja arroser
+                arrose,nb_tour,cutivable = plantes_vie[(x,y)]
+                plantes_vie[(x,y)] = (False,nb_tour,cutlivable)
+                nb_eau -= 1
+                nb_energie -= 1
+            else:
+                print("ce n'est pas une plante")
+        except :
+            print("valeur invalide , elle sera ignorée")
+    return plantes,plantes_vie,nb_eau,nb_energie
+
+def cultiver(plantes:dict,plantes_vie:dict):
     pass
 def miner():
     pass
@@ -139,7 +164,7 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
     choix = input("faite votre choix : ")
     try :
         nb = int(input("nombre a acheter : "))
-    except TypeError:
+    except:
         print("vous avez manquer de respect au magasinier , il n'a pas aimer et vous a virer")
         return nb_or,nb_aubegine,nb_courgette,nb_chou
     if nb < 0 :

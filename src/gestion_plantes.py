@@ -13,5 +13,44 @@ def affichage_plantes(plantes:dict,plantes_vie:dict,Map:list):
     else:
       x,y = i
       Map[y][x] = plantes[i] 
-    create_map.afficher_map(Map)
-affichage_plantes({(2,2):"a"},{(2,2):(False,0,True)},create_map.create_map())
+
+def update_plantes(plantes:dict,plantes_vie:dict):
+    """met a jour le nombre de tour de la plante et vérifie si elle a été arroser , cultiver et met a jour sa situation"""
+    """cette fonctions doit etre appeler en fin de tour"""
+    for i in list(plantes.keys()):
+        tipe = plantes[i]
+        arrose,nb_tour,cultiver = plantes_vie[i]
+        if tipe == "a":
+            #cette plante ne doit pas etre arroser
+            if cultiver and nb_tour >= 5:
+                plantes.pop(i)
+                plantes_vie.pop(i)#elle n'a pas été cultiver et pourri
+            elif nb_tour == 4:
+                plantes_vie[i] = tuple((False,5,True))
+            else :
+                plantes_vie[i] = tuple((False,nb_tour+1,False))
+        elif tipe == "c":
+            if cultiver and nb_tour >= 5:
+                plantes.pop(i)
+                plantes_vie.pop(i)
+            elif arrose:
+                plantes.pop(i)
+                plantes_vie.pop(i)
+            elif nb_tour == 4:
+                plantes_vie[i] = tuple((False,nb_tour +1,True))#pas besoin de l'arroser quand il faut la cutliver
+            elif nb_tour%2 == 0:
+                plantes_vie[i] = tuple((True,nb_tour +1,False))
+            else:
+                plantes_vie[i] = tuple((False,nb_tour+1,False))
+        elif tipe == "h":
+            if cultiver and nb_tour >=3:
+                plantes.pop(i)
+                plantes_vie.pop(i)
+            elif arrose:
+                plantes.pop(i)
+                plantes_vie.pop(i)
+            elif nb_tour == 2:
+                plantes_vie[i] = tuple((False,nb_tour+1,True))
+            else:
+                plantes_vie[i] = tuple((True,nb_tour+1,False))
+    return plantes,plantes_vie
