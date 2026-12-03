@@ -125,7 +125,7 @@ planter(create_map.create_map(),10,2,0,0,[()],[()],{},[()],{})
 def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
     """remet la valeur de arrose a False"""
     nb_plante = -1
-    while nb_plante < 0 or not(isinstance(nb_plante,int)):
+    while nb_plante < 0 and not(isinstance(nb_plante,int)):
         try :
             nb_plante = int(input("entrer le nombre de plante a arroser :"))
         except :
@@ -149,8 +149,24 @@ def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
             print("valeur invalide , elle sera ignorée")
     return plantes,plantes_vie,nb_eau,nb_energie
 
-def cultiver(plantes:dict,plantes_vie:dict):
-    pass
+def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
+    """gagne l'or de la plante et la retire du dictionnaire ,on peut cultiver une plante qui n'est pas mur mais on la retire jusye"""
+    nb = -1
+    while nb < 0 and not(isinstance(nb,int)):
+        try:
+            nb= int(input("entrer le nombre de plante a cultiver : ")
+        except:
+            print(" valeur invalide ")
+    for i in range(nb):
+        try : 
+            x = int(input("entrez la valeur x pour la plante a cultiver" ))
+            y = int(input("entrez la valeur y pour la plante a cultiver" ))
+            if (x,y) in plantes.keys():
+                tipe = plantes[(x,y)] 
+                arrose,tour,cultivable = plantes_vie[(x,y)]
+                if tipe == "a" and cultivable:
+                    nb_or += 4
+                elif tipe 
 def miner():
     pass
 
