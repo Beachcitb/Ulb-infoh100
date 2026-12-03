@@ -3,16 +3,16 @@ import gestion_plantes
 import create_map #juste tempo pour les test
 import manage_bat #pour les test aussi
 """note générale de conception : si des valeurs invalides sont rentrer elle seront ignorée ou stopperont l'action du joueur, comme ca il peut arreter l'action si il a fait une fausse manip,donc j'utilise des for loop et non des while"""
-def action_selectionner(choix:str):
+def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int):
     """performe une fonction spécifique ex constuire un batiment etc.. en fonction du choix du joueur"""
     """si la fonction retourne 0 cela veut dire que c'est un arret brutal"""
     match choix:
         case "f":#fin de partie
             return 0
-        case "$":#achat 
-            return 2
-        case "b":#batiments
-            choix_achat()
+        case "b":#améliorer un batiment 
+            améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré) 
+        case "m":#magasin
+            choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier)
         case "a":#actions
             selection_action()
             return 2
@@ -38,7 +38,20 @@ def selection_action():
         case _:
             print("Choix invalide.")
             selection_action()
-
+def position_x_y(Map:list):
+    hauteur = len(Map) #y
+    longueur = len(Map[0]) #x
+    """fonction qui permet de choisir une position x et y sur la map"""
+    x=input("Donnez la position du x : ")
+    while type(x) != int and int(x) > longueur and int(x) >=0 :  
+        print("La valeur entré n'est pas valide")
+        x=input("Donnez la position du x : ")
+    y=input("Donnez la position du y : ")
+    while type(y) != int and int(y) > hauteur and int(y) >= 0: 
+        print("La valeur entré n'est pas valide")
+        y=input("Donnez la position du y : ")
+    return x,y
+    
 def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,pos_or:list,plantes:dict,pos_bat:list,plantes_vie:dict):
     """plante les plantes,retourne un dic avec les postions , leurs durée de vie et la lettre correspondante a leurs identifications"""
     print("Choisissez le nombre et le type de plante a planter (planter coute 1 énergie)")
@@ -125,7 +138,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,pos_baie:list,
 def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
     """remet la valeur de arrose a False"""
     nb_plante = -1
-    while nb_plante < 0 and not(isinstance(nb_plante,int)):
+    while nb_plante < 0 or not(isinstance(nb_plante,int)):
         try :
             nb_plante = int(input("Entrez le nombre de plante a arroser :"))
         except :
@@ -149,12 +162,12 @@ def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
             print("valeur invalide , elle sera ignorée")
     return plantes,plantes_vie,nb_eau,nb_energie
 
-def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
+'''def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
     """gagne l'or de la plante et la retire du dictionnaire ,on peut cultiver une plante qui n'est pas mur mais on la retire jusye"""
     nb = -1
     while nb < 0 and not(isinstance(nb,int)):
         try:
-            nb= int(input("entrer le nombre de plante a cultiver : ")
+            nb= int(input("entrer le nombre de plante a cultiver : "))
         except:
             print(" valeur invalide ")
     for i in range(nb):
@@ -166,13 +179,13 @@ def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
                 arrose,tour,cultivable = plantes_vie[(x,y)]
                 if tipe == "a" and cultivable:
                     nb_or += 4
-                elif tipe 
+                elif tipe'''
 def miner():
     pass
 
 def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int):
     """choix entre achat batiment , robot , pioche pour miner,plante """
-    choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante')
+    choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante\nchoix: ')
     while choix != "b" and choix != "r" and choix != "p":
         print("La valeur est invalide")
         choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante')
@@ -181,53 +194,100 @@ def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché
     if choix =="b":
          achat_batiment(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier)
 
+def achat_puits(nb_or:int,nb_puits:int):
+    """Une des trois fonction utiliser dans achat_batiment qui s'occupe de vérifier si l'on a les ressources pour acheter un puits et change les variables associé à l'achat"""
+    if manage_bat.puits(nb_or,nb_puits)[0] == "oui":
+        construction="oui"
+        nb_or=manage_bat.puits(nb_or,nb_puits)[1]
+        nb_puits=manage_bat.puits(nb_or,nb_puits)[2]
+        return construction,nb_or,nb_puits
+    else:
+        construction="non"
+        return construction,nb_or,nb_puits
+
+def achat_réservoir_eau(nb_or:int,nb_réservoir_eau:int):
+    """Une des trois fonction utiliser dans achat_batiment qui s'occupe de vérifier si l'on a les ressources pour acheter un réservoir d'eau et change les variables associé à l'achat"""
+    if manage_bat.réservoir_eau(nb_or,nb_réservoir_eau)[0] == "oui":
+        construction="oui"
+        nb_or=manage_bat.réservoir_eau(nb_or,nb_réservoir_eau)[1]
+        nb_réservoir_eau=manage_bat.réservoir_eau(nb_or,nb_réservoir_eau)[2]
+        return construction,nb_or,nb_réservoir_eau
+    else:
+        construction="non"
+        return construction,nb_or,nb_réservoir_eau
+
+def achat_marché_fermier(nb_or:int,nb_marché_fermier:int):
+    """Une des trois fonction utiliser dans achat_batiment qui s'occupe de vérifier si l'on a les ressources pour acheter un marché_fermier et change les variables associé à l'achat"""
+    if manage_bat.marché_fermier(nb_or,nb_marché_fermier)[0] == "oui":
+        construction="oui"
+        nb_or=manage_bat.marché_fermier(nb_or,nb_marché_fermier)[1]
+        nb_marché_fermier=manage_bat.marché_fermier(nb_or,nb_marché_fermier)[2]
+        return construction,nb_or,nb_marché_fermier
+    else:
+        construction="non"
+        return construction,nb_or,nb_marché_fermier
+    
+
 def achat_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int):
+    """fonction qui permet de acheter et placer les bâtiments"""
     bat=input("Quelle bâtiment voulez vous construire?\npuits : appuyer sur (p)\nréservoir_eau : appuyer sur (r)\nmarché_fermier : appuyer sur (m)\nchoix:")
-    height = len(Map) #y
-    length = len(Map[0]) #x
     while bat != "p" and bat != "r" and bat != "m":
         print("La valeur entré n'est pas valide")
         bat=input("Quelle bâtiment voulez vous construire?\npuits : appuyer sur (p)\nréservoir_eau : appuyer sur (r)\nmarché_fermier (débloqué après avoir construit 10 champs) : appuyer sur (m)\nchoix:")
-    if bat == "p":
-        if nb_or > 0:
-            nb_or,nb_puits=manage_bat.puits(nb_or,nb_puits)
-            construction="oui" #Variable qui va mener au code en bas de cette fonction
-        else :
-           print("Vous n'avez pas assez de pièce d'or pour effectuer cette action")
-           construction="non"
-    if bat == "r":
-        if nb_or > 1:
-            nb_or,nb_réservoir_eau=manage_bat.réservoir_eau(nb_or,nb_réservoir_eau)
-            construction="oui" #Variable qui va mener au code en bas de cette fonction
-        else :
-           print("Vous n'avez pas assez de pièce d'or pour effectuer cette action")
-           construction="non"
-    if bat == "m":
-        if nb_or > 5:
-            nb_or,nb_marché_fermier=manage_bat.marché_fermier(nb_or,nb_marché_fermier)
-            construction="oui" #Variable qui va mener au code en bas de cette fonction
-        else :
-           print("Vous n'avez pas assez de pièce d'or pour effectuer cette action")
-           construction="non"
-           
-    if construction == "oui":
-        print("A quelle position (x,y) voulez vous construire ce batiment?")
-        x=input("Donnez la position du x : ")
-        while type(x) != int and int(x) > length and int(x) >=0   :  #Il reste encore a vérifier qu'il n'y a pas déjà un batiment
-            print("La valeur entré n'est pas valide")
-            x=input("Donnez la position du x : ")
-        y=input("Donnez la position du y : ")
-        while type(y) != int and int(y) > height and int(y) >= 0: #Il reste encore a vérifier qu'il n'y a pas déjà un batiment
-            print("La valeur entré n'est pas valide")
-            y=input("Donnez la position du y : ")
+    if bat=="p":
+        construction,nb_or,nb_puits=achat_puits(nb_or,nb_puits) 
+    elif bat=="r":
+        construction,nb_or,nb_réservoir_eau=achat_réservoir_eau(nb_or,nb_réservoir_eau)
+    elif bat=="m":
+        construction,nb_or,nb_marché_fermier=achat_marché_fermier(nb_or,nb_marché_fermier)
+        
+    if construction =="oui":    
+        x,y=position_x_y(Map)
         if Map[int(y)-1][int(x)-1] != ".":
             print("Il y a déjà quelque chose ici, vous ne pouvez pas construire le batiment")
         else:
             Map[int(y)-1][int(x)-1] =bat
             return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier
-    
-    
         
+def améliorer_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int):
+    if nb_réservoir_eau==0 and nb_puits==0 and nb_marché_fermier==0:
+        print( "Vous n'avez aucun batiment à améliorer")
+    else:
+        choix=input("Que voulez vous améliorer?\npuits (cout : 1 nb_or / effet : +6 nb_eau par tour) : appuyez sur (p)\nréservoir_eau (cout : 2 nb_or / effet : +10 nb_eau pour l'événement pluie) : appuyez sur (r)\nmarché_fermier (cout :4 nb_or / effet : +1 nb_or par tour) : appuyez sur (m)\nchoix: ")
+        while choix != "p" and choix != "r" and choix != "m":
+            print("La valeur entré n'est pas valide")
+            choix=input("Que voulez vous améliorer?\npuits (cout : 1 nb_or / effet : +6 nb_eau par tour) : appuyez sur (p)\nréservoir_eau (cout : 2 nb_or / effet : +10 nb_eau pour l'événement pluie) : appuyez sur (r)\nmarché_fermier (cout :4 nb_or / effet : +1 nb_or par tour) : appuyez sur (m)\nchoix: ")
+        if choix=="p":
+            print("Indiquer sur la map quelle bâtiment vous voudriez améliorer: ")
+            x,y=position_x_y(Map)
+            if Map[int(y)-1][int(x)-1]==choix:
+                nb_or,nb_puits_amélioré=manage_bat.améliorer(nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,choix)
+                Map[int(y)-1][int(x)-1] ="P"
+                return Map,nb_or,nb_puits_amélioré
+            else:
+                print("Sur cette case il n'y a pas de bâtiment qui peuvent être amélioré")
+                return Map,nb_or,nb_puits_amélioré
+        if choix=="r":
+            print("Indiquer sur la map quelle bâtiment vous voudriez améliorer: ")
+            x,y=position_x_y(Map)
+            if Map[int(y)-1][int(x)-1]==choix:
+                nb_or,nb_réservoir_eau_amélioré=manage_bat.améliorer(nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,choix)
+                Map[int(y)-1][int(x)-1] ="R"
+                return Map,nb_or,nb_réservoir_eau_amélioré
+            else:
+                print("Sur cette case il n'y a pas de bâtiment qui peuvent être amélioré")
+                return Map,nb_or,nb_réservoir_eau_amélioré
+        if choix=="m":
+            print("Indiquer sur la map quelle bâtiment vous voudriez améliorer: ")
+            x,y=position_x_y(Map)
+            if Map[int(y)-1][int(x)-1]==choix:
+                nb_or,nb_marché_fermier_amélioré=manage_bat.améliorer(nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,choix)
+                Map[int(y)-1][int(x)-1] ="M"
+                return Map,nb_or,nb_marché_fermier_amélioré
+            else:
+                print("Sur cette case il n'y a pas de bâtiment qui peuvent être amélioré")
+                return Map,nb_or,nb_marché_fermier_amélioré
+                
 def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
     """propose différent type de plante avec différente propriété"""
     print("Choisissez la plante à acheter:  \n -courgette :  \"c \" , 1 Or d'achat ,arroser tous les 2 tours ,3 or à la fin aprés l'avoir cultivé au 5 éme tour \n -choux:  \" h \"  2 Or d'achat, arroser tous les tours, 5 or à la fin aprés l'avoir cultivé  après 3 tours  \n -aubergine : \" a \"  3 or , pas d'eau nécéssaire , cultivable après 5 tours et gagne 4 or  \n -haricot magique , effet inconnu,lettre de selection inconnu,100 or   \n")
@@ -275,6 +335,4 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
         case _:
             print("On n'a pas ce que vous demander , revenez plus tard ")
             return nb_or,nb_aubegine,nb_courgette,nb_chou
-        
-
         
