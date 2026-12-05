@@ -17,7 +17,7 @@ with open("ressources.json", "r", encoding="utf-8") as info:
     data = json.load(info)
 with open("prec.json", "r", encoding="utf-8") as prec:
     data_prec = json.load(prec)
-data_prec["game"+datetime.datetime.now()] = data
+data_prec["game"+datetime.datetime.now().strftime("%Y-%m-%d_%H:%M-%S")] = data
 with open("prec.json", "w", encoding="utf-8") as prec:
     json.dump(data_prec, prec)
 with open("ressources.json", "w", encoding="utf-8") as info:
