@@ -1,5 +1,7 @@
 """gére l'interface utilisateurs, les différents choix qu'il peut faire """
-
+import json 
+def explication():
+    print("bonjour , et bienvenue voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. elles sont en orange quand elle doivent etre arroser et en rouge quand elle doivent etre cultiver. attention une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plante et finir la partie si il y'en a 10 mortes. votre but : etre riche.")
 
 def demander_difficulté():
     """demande la difficulté au joueur et verifie quel est valide"""
@@ -41,7 +43,7 @@ def afficher_stat(fichier_json,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermi
     print("\t nb_puits = " ,nb_puits)
     print("\t nb_marché_fermier_amélioré = " ,nb_marché_fermier_amélioré)
     print("\t nb_réservoir_eau_amélioré = " ,nb_réservoir_eau_amélioré)
-    print("\t ,nb_puits_amélioré = " ,nb_puits_amélioré)
+    print("\t nb_puits_amélioré = " ,nb_puits_amélioré)
     print("\t nb_robot = " ,nb_robot)
 
     data = {"Ressources" : {"nb_eau" :nb_eau,"nb_or " :nb_or,"nb_energie " :nb_energie,"nb_chou  " :nb_chou, "nb_aubergine " :nb_aubergine, "nb_courgette":nb_courgette},"Info" : {"seed":seed,"difficulté":difficulté},"Batiments" : { "nb_marché_fermier " :nb_marché_fermier," nb_réservoir_eau " :nb_réservoir_eau," nb_puits " :nb_puits," nb_marché_fermier_amélioré  " :nb_marché_fermier_amélioré, "nb_réservoir_eau_amélioré  " :nb_réservoir_eau_amélioré,"nb_puits_amélioré " :nb_puits_amélioré,"nb_robot" :nb_robot}}
