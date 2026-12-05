@@ -13,7 +13,7 @@ def affichage_plantes(plantes:dict,plantes_vie:dict,Map:list):
     else:
       x,y = i
       Map[y][x] = plantes[i] 
-
+  return Map
 def update_plantes(plantes:dict,plantes_vie:dict):
     """met a jour le nombre de tour de la plante et vérifie si elle a été arroser , cultiver et met a jour sa situation"""
     """cette fonctions doit etre appeler en fin de tour"""
