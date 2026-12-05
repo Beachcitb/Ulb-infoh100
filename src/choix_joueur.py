@@ -13,7 +13,7 @@ def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoi
             améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré)
             return 2
         case "m":#magasin
-            choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_aubergine,nb_robot)
+            choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_aubergine,nb_robot,nb_courgette,nb_chou)
             return 2
         case "a":#actions
             selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
@@ -236,7 +236,7 @@ def miner(nb_energie,nb_or,Map:list):
             print("valeur invalide")
     return nb_energie - nb*3,nb_or,Map
 
-def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_aubergine:int,nb_robot:int):
+def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_aubergine:int,nb_robot:int,nb_courgette:int,nb_chou:int):
     """choix entre achat batiment , robot, plante """
     choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante\nchoix: ')
     while choix != "b" and choix != "r" and choix != "p":
@@ -378,15 +378,15 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
         nb = int(input("Nombre a acheter : "))
     except:
         print("Vous avez manquer de respect au magasinier , il n'a pas aimer et vous a virer")
-        return nb_or,nb_aubegine,nb_courgette,nb_chou
+        return nb_or,nb_aubergine,nb_courgette,nb_chou
     if nb < 0 :
         print("Il est temps de se reposer")
-        return nb_or,nb_aubegine,nb_courgette,nb_chou
+        return nb_or,nb_aubergine,nb_courgette,nb_chou
     match choix :
         case "c":
             if nb_or < nb:
                 print("Vous ne possédez pas les fonds nécéssaire, le magisiner c'est énervé et vous a viré")
-                return nb_or,nb_aubegine,nb_courgette,nb_chou
+                return nb_or,nb_aubergine,nb_courgette,nb_chou
             nb_or -= nb
             print(" or restant :",nb_or)
             nb_courgette += nb
@@ -394,7 +394,7 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
         case "a":
             if nb_or < nb*3:
                 print("Vous ne posséder pas les fonds , dégagez.")
-                return nb_or,nb_aubegine,nb_courgette,nb_chou
+                return nb_or,nb_aubergine,nb_courgette,nb_chou
             nb_or -= nb*3
             print(" or restant :",nb_or)
             nb_aubergine += nb
@@ -402,7 +402,7 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
         case "h":
             if nb_or < nb*2:
                 print("Plein d'éspoire mais pauvre,au revoir")
-                return nb_or,nb_aubegine,nb_courgette,nb_chou
+                return nb_or,nb_aubergine,nb_courgette,nb_chou
             nb_or -= nb*2
             print(" or restant :",nb_or)
             nb_chou += nb
@@ -410,12 +410,12 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
         case "j":
             if nb_or < 100:
                 print("Vous avez trouvez la lettre mais vous ne posséder pas les fonds")
-                return
+                return nb_or,nb_aubergine,nb_courgette,nb_chou
             print("Bravo , vous avez acquérit l'haricot magique ! Après avoir planter l'haricot et attendu le lendemain rien ne ce passe . Vous décider donc d'attendre 2 semaines , une pousse ridicule mais normal de haricot pousse , vous avez été arnaqué. En colére vous détruiser la pousse.")
             return nb_or-100,nb_aubergine,nb_courgette,nb_chou
         case _:
             print("On n'a pas ce que vous demander , revenez plus tard ")
-            return nb_or,nb_aubegine,nb_courgette,nb_chou
+            return nb_or,nb_aubergine,nb_courgette,nb_chou
         
 
         
