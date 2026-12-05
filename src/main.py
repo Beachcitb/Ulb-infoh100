@@ -1,5 +1,6 @@
 """centralise le code et créer la boucle de jeux"""
 #efface les donnés précédentes du ressources.json et les conserves dans prec.json
+import json
 with open("ressources.json", "r", encoding="utf-8") as info:
     data = json.load(info)
 with open("prec.json", "w", encoding="utf-8") as prec:
@@ -14,7 +15,7 @@ import afficher_histoire
 import ui
 import manage_ressources
 import manage_population
-import json
+
 import random 
 import choix_joueur
 import gestion_plantes
