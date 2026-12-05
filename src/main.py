@@ -24,7 +24,8 @@ def main():
         json.dump({"seed":seed,"difficulté":difficulté},info)
     random.seed(seed)
     ferme = create_map.create_map()#la ferme/map
-    
+    #pour mettre fin au jeu:
+    fin = False
     #La majorité des ressources sont fixés à 0 pour commencer le jeu
     nb_eau=0
     nb_energie=0 
@@ -59,11 +60,14 @@ def main():
         create_map.afficher_map(ferme)
         print("Voici les informations pour ce tour : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ)
         print("Les robots vous permettent d'avoir",nb_robot,"énergie en plus pour ce tour")
+        if fin:
+            break
         #events.events()       
         while True: #permet au joueur d'avoir plusieurs actions par tour
             choix,ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot=choix_joueur.action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
             if choix == 0:
                 ui.afficher_stat("ressources.json")
+                fin == True
                 break #find de parti
             if choix == 1:
                 print("-" * 140)
