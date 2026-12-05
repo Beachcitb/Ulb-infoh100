@@ -28,6 +28,7 @@ def main():
     #pour mettre fin au jeu:
     fin = False
     #La majorité des ressources sont fixés à 0 pour commencer le jeu
+    plante_morte = 0
     nb_eau=0
     nb_energie=0 
     nb_or=0
@@ -50,6 +51,7 @@ def main():
     nb_energie=manage_ressources.debut_energie()
     while nb_eau>=0 and nb_energie >=0 and nb_or >=0:#ce qui nous fait perdre c'est si on a plus d'eau ou d'énergie ou d'argent
         if fin or plante_morte >= 10:
+            print("fin de partie , nb_plante_morte = ",plante_morte)
             break
         choix=2#permet de lancer la boucle au début (2=continuer)
         nb_or=manage_ressources.manage_or(nb_or,tour,nb_marché_fermier,nb_marché_fermier_amélioré)
