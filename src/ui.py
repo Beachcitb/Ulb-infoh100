@@ -41,7 +41,7 @@ def afficher_stat(fichier_json,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermi
     print("\t nb_puits = " ,nb_puits)
     print("\t nb_marché_fermier_amélioré = " ,nb_marché_fermier_amélioré)
     print("\t nb_réservoir_eau_amélioré = " ,nb_réservoir_eau_amélioré)
-    print("\t ,nb_puits_amélioré = " ,,nb_puits_amélioré)
+    print("\t ,nb_puits_amélioré = " ,nb_puits_amélioré)
     print("\t nb_robot = " ,nb_robot)
 
     data = {"Ressources" : {"nb_eau" :nb_eau,"nb_or " :nb_or,"nb_energie " :nb_energie,"nb_chou  " :nb_chou, "nb_aubergine " :nb_aubergine, "nb_courgette":nb_courgette},"Info" : {"seed",seed,"difficulté",difficulté},"Batiments" : { "nb_marché_fermier " :nb_marché_fermier," nb_réservoir_eau " :nb_réservoir_eau," nb_puits " :nb_puits," nb_marché_fermier_amélioré  " ,nb_marché_fermier_amélioré: "nb_réservoir_eau_amélioré  " :nb_réservoir_eau_amélioré,"nb_puits_amélioré " :nb_puits_amélioré,"nb_robot" :nb_robot}}
