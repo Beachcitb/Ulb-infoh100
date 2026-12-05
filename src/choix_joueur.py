@@ -4,44 +4,42 @@ import create_map #juste tempo pour les test
 import manage_bat #pour les test aussi
 """note générale de conception : si des valeurs invalides sont rentrer elle seront ignorée ou stopperont l'action du joueur, comme ca il peut arreter l'action si il a fait une fausse manip,donc j'utilise des for loop et non des while"""
 def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,Map:list,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int,nb_robot:int):
-    """performe une fonction spécifique ex constuire un batiment etc.. en fonction du choix du joueur"""
-    """si la fonction retourne 0 cela veut dire que c'est un arret brutal"""
+    """performe une fonction spécifique en fonction du choix du joueur"""
+    code = 2   # 0 fin de partie , 1 fin de tour , 2 continue
     match choix:
-        case "f":#fin de partie
-            return 0
-        case "b":#améliorer un batiment 
-            améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré)
-            return 2
-        case "m":#magasin
-            choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_aubergine,nb_robot,nb_courgette,nb_chou)
-            return 2
-        case "a":#actions
-            selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
-            return 2
-        case "s":#stop du tour
-            return 1
+        case "f":
+            code = 0
+        case "b":
+            nb_or,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré = améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré)
+        case "m":
+            nb_or,nb_aubergine,nb_courgette,nb_chou,nb_robot,nb_puits,nb_réservoir_eau,nb_marché_fermier = choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_aubergine,nb_robot,nb_courgette,nb_chou)
+        case "a":
+            nb_or,nb_energie,nb_eau,nb_aubergine,nb_courgette,nb_chou = selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
+        case "s":
+            code = 1
         case _:
             print("valeur entré n'est pas valide")
-            action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,Map,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau)
-            return 2
+            return action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,Map,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
+    return code,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,nb_eau,nb_robot
 
 def selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or):
-    """choix entre planter , arroser , cultiver, miner""" 
+    """choix entre planter , arroser , cultiver, miner"""
     print("Choisissez entre: 'a' pour arroser,'p' pour planter,'c' pour cultiver ,'m' pour miner  \n")
     choix = input("Entrer votre choix : ")
     match choix:
         case "a":
-            arroser(plantes,plantes_vie,nb_eau,nb_energie)
+            plantes,plantes_vie,nb_eau,nb_energie = arroser(plantes,plantes_vie,nb_eau,nb_energie)
         case "p":
-            planter(Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie)
+            Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie = planter(Map,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie)
         case "c":
-            cultiver(plantes,plantes_vie,nb_energie,nb_or)
+            plantes,plantes_vie,nb_energie,nb_or = cultiver(plantes,plantes_vie,nb_energie,nb_or)
         case "m":
-            miner(nb_energie,nb_or,Map)
+            nb_energie,nb_or,Map = miner(nb_energie,nb_or,Map)
         case _:
             print("Choix invalide.")
-            selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
-
+            return selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
+    return nb_or,nb_energie,nb_eau,nb_aubergine,nb_courgette,nb_chou
+    
 def position_x_y(Map:list):
     hauteur = len(Map) #y
     longueur = len(Map[0]) #x
