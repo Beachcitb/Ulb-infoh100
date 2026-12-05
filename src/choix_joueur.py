@@ -3,26 +3,26 @@ import gestion_plantes
 import create_map #juste tempo pour les test
 import manage_bat #pour les test aussi
 """note générale de conception : si des valeurs invalides sont rentrer elle seront ignorée ou stopperont l'action du joueur, comme ca il peut arreter l'action si il a fait une fausse manip,donc j'utilise des for loop et non des while"""
-def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,Map:list,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int,nb_robot:int):
+def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int,nb_robot:int):
     """performe une fonction spécifique en fonction du choix du joueur"""
     code = 2   # 0 fin de partie , 1 fin de tour , 2 continue
     match choix:
         case "f":
             code = 0
         case "b":
-            nb_or,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré = améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré)
+            ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot = améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
         case "m":
-            nb_or,nb_aubergine,nb_courgette,nb_chou,nb_robot,nb_puits,nb_réservoir_eau,nb_marché_fermier = choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_aubergine,nb_robot,nb_courgette,nb_chou)
+            ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot = choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
         case "a":
-            nb_or,nb_energie,nb_eau,nb_aubergine,nb_courgette,nb_chou = selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
+            ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot = selection_action(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
         case "s":
             code = 1
         case _:
             print("valeur entré n'est pas valide")
-            return action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,Map,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
+            return action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
     return code,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,nb_eau,nb_robot
 
-def selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or):
+def selection_action(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
     """choix entre planter , arroser , cultiver, miner"""
     print("Choisissez entre: 'a' pour arroser,'p' pour planter,'c' pour cultiver ,'m' pour miner  \n")
     choix = input("Entrer votre choix : ")
@@ -38,7 +38,7 @@ def selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,pla
         case _:
             print("Choix invalide.")
             return selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
-    return nb_or,nb_energie,nb_eau,nb_aubergine,nb_courgette,nb_chou
+    return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
     
 def position_x_y(Map:list):
     hauteur = len(Map) #y
@@ -170,20 +170,20 @@ def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
     return plantes,plantes_vie,nb_eau,nb_energie
 
 def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
-    """gagne l'or de la plante et la retire du dictionnaire ,on peut cultiver une plante qui n'est pas mur mais on la retire jusye"""
+    """gagne l'or de la plante et la retire du dictionnaire ,on peut cultiver une plante qui n'est pas mur mais on la retire juste"""
     nb = -1
     while nb < 0 or not(isinstance(nb,int)):
         try:
-            nb= int(input("entrer le nombre de plante a cultiver : "))
+            nb= int(input("Entrez le nombre de plante a cultiver : "))
         except:
-            print(" valeur invalide ")
+            print("Valeur invalide ")
     if nb > nb_energie :
-        print("vous n'avez pas asser d'énergie")
+        print("vous n'avez pas assez d'énergie")
         return plantes,plantes_vie,nb_energie,nb_or
     for i in range(nb):
         try : 
-            x = int(input("entrez la valeur x pour la plante a cultiver" ))
-            y = int(input("entrez la valeur y pour la plante a cultiver" ))
+            x = int(input("Entrez la valeur x pour la plante a cultiver" ))
+            y = int(input("Entrez la valeur y pour la plante a cultiver" ))
             if (x,y) in plantes.keys():
                 tipe = plantes[(x,y)] 
                 arrose,tour,cultivable = plantes_vie[(x,y)]
@@ -201,17 +201,17 @@ def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
     return plantes,plantes_vie,nb_energie,nb_or
                     
 def miner(nb_energie,nb_or,Map:list):
-    """au lieu de devoir avoir un outil on va juste mettre que miné coute trois d'énergie"""
+    """au lieu de devoir avoir un outil on va juste mettre que miner coute trois d'énergie"""
     nb = -1
     length = len(Map[0])
     height = len(Map)
     while nb < 0 or not(isinstance(nb,int)):
         try :
-            nb = int(input("Entrez le nombre d'or / de baie a miner :"))
+            nb = int(input("Entrez le nombre d'or / de baie à miner :"))
         except :
             print("valeur invalide")
     if nb*3 > nb_energie:
-        print("vous n'avez pas asser d'energie")
+        print("vous n'avez pas assez d'energie")
         return nb_energie,nb_or,Map
     for i in range(nb):
         try :
@@ -234,36 +234,37 @@ def miner(nb_energie,nb_or,Map:list):
             print("valeur invalide")
     return nb_energie - nb*3,nb_or,Map
 
-def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_aubergine:int,nb_robot:int,nb_courgette:int,nb_chou:int):
-    """choix entre achat batiment , robot, plante """
+def choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
+    """choix entre achat batiment ,robot, plante """
     choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante\nchoix: ')
     while choix != "b" and choix != "r" and choix != "p":
         print("La valeur est invalide")
         choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante')
     if choix == "p":
-        nb_or,nb_aubergine,nb_courgette,nb_chou= achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou)
+        ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot= achat_plante(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
     if choix =="b":
-        achat_batiment(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier)
+        ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot=achat_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
     if choix=="r":
-        achat_robot(nb_or,nb_robot)
+        nb_or,nb_robot=achat_robot(nb_or,nb_robot)
+    return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         
-def achat_robot(nb_or:int,nb_robot:int):
+def achat_robot(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
     """Fonction qui définit le changement de variable du à l'achat d'un robot (1 robot = 2or)"""
     correcte = False #Utiliser pour vérifier que la valeur entrée est correcte
     while correcte != True:
         try :
-            nb=int(input("Combien de robot voudriez vous acheter?\n choix: "))
+            nb=int(input("Combien de robot(s) voudriez vous acheter?\n choix: "))
             correcte = True
         except:
             print("Valeur invalide")
             correcte = False
     if nb*2 > nb_or :
         print("Vous n'avez pas assez de pièce d'or pour acheter ce nombre de robot")
-        return nb_or,nb_robot
+        return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
     else:
         nb_or=nb_or-nb*2
         nb_robot=nb_robot+nb
-        return nb_or,nb_robot
+        return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         
         
     
@@ -301,7 +302,7 @@ def achat_marché_fermier(nb_or:int,nb_marché_fermier:int):
         return construction,nb_or,nb_marché_fermier
     
 
-def achat_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int):
+def achat_batiment(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
     """fonction qui permet de acheter et placer les bâtiments"""
     bat=input("Quelle bâtiment voulez vous construire?\npuits : appuyer sur (p)\nréservoir_eau : appuyer sur (r)\nmarché_fermier : appuyer sur (m)\nchoix:")
     while bat != "p" and bat != "r" and bat != "m":
@@ -318,11 +319,12 @@ def achat_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marc
         x,y=position_x_y(Map)
         if Map[y][x] != ".":
             print("Il y a déjà quelque chose ici, vous ne pouvez pas construire le batiment")
+            return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         else:
             Map[y][x] =bat
-            return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier
+            return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         
-def améliorer_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int):
+def améliorer_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_aubergine:int,nb_courgette:int,nb_chou:int,plantes:dict,plantes_vie:dict,nb_eau:int,nb_robot:int):
     if nb_réservoir_eau==0 and nb_puits==0 and nb_marché_fermier==0:
         print( "Vous n'avez aucun batiment à améliorer")
     else:
@@ -336,38 +338,32 @@ def améliorer_batiment(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb
             if Map[y][x]==choix:
                 nb_or,nb_puits_amélioré=manage_bat.améliorer(nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,choix)
                 Map[y][x] ="P"
-                return Map,nb_or,nb_puits_amélioré
+                return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
             else:
                 print("Sur cette case il n'y a pas de bâtiment qui peuvent être amélioré")
-                return Map,nb_or,nb_puits_amélioré
+                return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         if choix=="r":
             print("Indiquer sur la map quelle bâtiment vous voudriez améliorer: ")
             x,y=position_x_y(Map)
             if Map[y][x]==choix:
                 nb_or,nb_réservoir_eau_amélioré=manage_bat.améliorer(nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,choix)
                 Map[y][x] ="R"
-                return Map,nb_or,nb_réservoir_eau_amélioré
+                return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
             else:
                 print("Sur cette case il n'y a pas de bâtiment qui peuvent être amélioré")
-                return Map,nb_or,nb_réservoir_eau_amélioré
+                return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         if choix=="m":
             print("Indiquer sur la map quelle bâtiment vous voudriez améliorer: ")
             x,y=position_x_y(Map)
             if Map[y][x]==choix:
                 nb_or,nb_marché_fermier_amélioré=manage_bat.améliorer(nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,choix)
                 Map[y][x] ="M"
-                return Map,nb_or,nb_marché_fermier_amélioré
+                return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
             else:
                 print("Sur cette case il n'y a pas de bâtiment qui peuvent être amélioré")
-                return Map,nb_or,nb_marché_fermier_amélioré
-            
-            
-        
-        
-        
-    
-        
-def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
+                return Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
+                    
+def achat_plante(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
     """propose différent type de plante avec différente propriété"""
     print("Choisissez la plante à acheter:  \n -courgette :  \"c \" , 1 Or d'achat ,arroser tous les 2 tours ,3 or à la fin aprés l'avoir cultivé au 5 éme tour \n -choux:  \" h \"  2 Or d'achat, arroser tous les tours, 5 or à la fin aprés l'avoir cultivé  après 3 tours  \n -aubergine : \" a \"  3 or , pas d'eau nécéssaire , cultivable après 5 tours et gagne 4 or  \n -haricot magique , effet inconnu,lettre de selection inconnu,100 or   \n")
     
@@ -376,44 +372,45 @@ def achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou):
         nb = int(input("Nombre a acheter : "))
     except:
         print("Vous avez manquer de respect au magasinier , il n'a pas aimer et vous a virer")
-        return nb_or,nb_aubergine,nb_courgette,nb_chou
+        return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
     if nb < 0 :
         print("Il est temps de se reposer")
-        return nb_or,nb_aubergine,nb_courgette,nb_chou
+        return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
     match choix :
         case "c":
             if nb_or < nb:
                 print("Vous ne possédez pas les fonds nécéssaire, le magisiner c'est énervé et vous a viré")
-                return nb_or,nb_aubergine,nb_courgette,nb_chou
+                return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
             nb_or -= nb
             print(" or restant :",nb_or)
             nb_courgette += nb
-            return nb_or,nb_aubergine,nb_courgette,nb_chou
+            return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         case "a":
             if nb_or < nb*3:
                 print("Vous ne posséder pas les fonds , dégagez.")
-                return nb_or,nb_aubergine,nb_courgette,nb_chou
+                return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
             nb_or -= nb*3
             print(" or restant :",nb_or)
             nb_aubergine += nb
-            return nb_or,nb_aubergine,nb_courgette,nb_chou
+            return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         case "h":
             if nb_or < nb*2:
                 print("Plein d'éspoire mais pauvre,au revoir")
-                return nb_or,nb_aubergine,nb_courgette,nb_chou
+                return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
             nb_or -= nb*2
             print(" or restant :",nb_or)
             nb_chou += nb
-            return nb_or,nb_aubergine,nb_courgette,nb_chou
+            return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         case "j":
             if nb_or < 100:
                 print("Vous avez trouvez la lettre mais vous ne posséder pas les fonds")
                 return nb_or,nb_aubergine,nb_courgette,nb_chou
-            print("Bravo , vous avez acquérit l'haricot magique ! Après avoir planter l'haricot et attendu le lendemain rien ne ce passe . Vous décider donc d'attendre 2 semaines , une pousse ridicule mais normal de haricot pousse , vous avez été arnaqué. En colére vous détruiser la pousse.")
-            return nb_or-100,nb_aubergine,nb_courgette,nb_chou
+            print("Bravo , vous avez acquérit l'haricot magique ! Après avoir planter l'haricot et attendu le lendemain rien ne se passe . Vous décidez donc d'attendre 2 semaines , une pousse ridicule mais normal de haricot pousse , vous avez été arnaqué. En colére vous détruiser la pousse.")
+            return ferme,nb_or-100,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         case _:
             print("On n'a pas ce que vous demander , revenez plus tard ")
-            return nb_or,nb_aubergine,nb_courgette,nb_chou
+            return ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot
         
 
         
+
