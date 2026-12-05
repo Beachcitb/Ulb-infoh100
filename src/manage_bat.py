@@ -8,7 +8,7 @@ nb_marché_fermier_amélioré=0
 
 def puits(nb_or:int,nb_puits:int):
     """fonction qui modifie les variables lié à la construction d'un puits, affichage qui reste à faire"""
-    if nb_or > 0:
+    if nb_or >= 1:
         nb_puits=nb_puits+1
         nb_or=nb_or-1
         construction="oui" #Variable qui va mener au code en bas de cette fonction
@@ -20,7 +20,7 @@ def puits(nb_or:int,nb_puits:int):
         
 def réservoir_eau(nb_or:int,nb_réservoir_eau:int):
     """fonction qui modifie les variables lié à la construction d'un reservoir d'eau, affichage qui reste à faire"""
-    if nb_or>1:
+    if nb_or>=2:
         nb_réservoir_eau = nb_réservoir_eau + 1
         nb_or=nb_or-2
         construction="oui"
@@ -33,7 +33,7 @@ def réservoir_eau(nb_or:int,nb_réservoir_eau:int):
     
 def marché_fermier(nb_or:int,nb_marché_fermier:int):
     """fonction qui modifie les variables lié à la construction d'un marché fermier, affichage qui reste à faire"""
-    if nb_or > 4:
+    if nb_or >= 5:
         nb_marché_fermier = nb_marché_fermier + 1
         nb_or=nb_or-5
         construction="oui"
