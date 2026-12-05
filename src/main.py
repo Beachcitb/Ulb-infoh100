@@ -1,5 +1,12 @@
 """centralise le code et créer la boucle de jeux"""
-
+#efface les donnés précédentes du ressources.json et les conserves dans prec.json
+with open("ressources.json", "r", encoding="utf-8") as info:
+    data = json.load(info)
+with open("prec.json", "w", encoding="utf-8") as prec:
+    json.dump(data, prec, ensure_ascii=False, indent=2)
+with open("ressources.json", "w", encoding="utf-8") as info:
+    json.dump({}, info)
+    
 import create_map
 import events
 import manage_bat
