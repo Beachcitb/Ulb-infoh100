@@ -64,4 +64,4 @@ def update_plantes(plantes:dict,plantes_vie:dict,Map:list,plante_morte):
                 plantes_vie[i] = tuple((False,nb_tour+1,True))
             else:
                 plantes_vie[i] = tuple((True,nb_tour+1,False))
-    return plantes,plantes_vie
+    return plantes,plantes_vie,plante_morte
