@@ -1,13 +1,6 @@
 """centralise le code et créer la boucle de jeux"""
-#efface les donnés précédentes du ressources.json et les conserves dans prec.json
+
 import json
-with open("ressources.json", "r", encoding="utf-8") as info:
-    data = json.load(info)
-with open("prec.json", "w", encoding="utf-8") as prec:
-    json.dump(data, prec, ensure_ascii=False, indent=2)
-with open("ressources.json", "w", encoding="utf-8") as info:
-    json.dump({}, info)
-    
 import create_map
 import events
 import manage_bat
@@ -15,11 +8,16 @@ import afficher_histoire
 import ui
 import manage_ressources
 import manage_population
-
 import random 
 import choix_joueur
 import gestion_plantes
 
+with open("ressources.json", "r", encoding="utf-8") as info:
+    data = json.load(info)
+with open("prec.json", "w", encoding="utf-8") as prec:
+    json.dump(data, prec, ensure_ascii=False, indent=2)
+with open("ressources.json", "w", encoding="utf-8") as info:
+    json.dump({}, info)
 
 def main():
     """ce charge de tous mettre ensemble dans une boucle de jeux"""
@@ -29,8 +27,6 @@ def main():
     tour=0 # Le jeu n'a pas encore commencé
     seed = ui.demander_seed()
     difficulté = ui.demander_difficulté()
-    with open("ressources.json","w",encoding="utf-8") as info:
-        json.dump({"seed":seed,"difficulté":difficulté},info)
     random.seed(seed)
     ferme = create_map.create_map()#la ferme/map
     #pour mettre fin au jeu:
