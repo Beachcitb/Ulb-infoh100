@@ -69,3 +69,4 @@ def events(nb_or:int,nb_engrais:int,nb_eau:int,nb_réservoir_eau:int,nb_réservo
         return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
     elif apparition_événement==3: #renvoit les paramètres inchangés si aucun événement
         return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
+    return nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré
