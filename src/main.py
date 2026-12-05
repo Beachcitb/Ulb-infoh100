@@ -49,7 +49,7 @@ def main():
     nb_engrais=manage_ressources.debut_engrais()
     nb_energie=manage_ressources.debut_energie()
     while nb_eau>=0 and nb_energie >=0 and nb_or >=0:#ce qui nous fait perdre c'est si on a plus d'eau ou d'énergie ou d'argent
-        if fin :
+        if fin or plante_morte >= 10:
             break
         choix=2#permet de lancer la boucle au début (2=continuer)
         nb_or=manage_ressources.manage_or(nb_or,tour,nb_marché_fermier,nb_marché_fermier_amélioré)
@@ -73,7 +73,7 @@ def main():
             if choix == 1:
                 print("-" * 140)
                 print("-" * 140)
-                plantes,plantes_vie = gestion_plantes.update_plantes(plantes,plantes_vie,ferme)
+                plantes,plantes_vie,plante_morte = gestion_plantes.update_plantes(plantes,plantes_vie,ferme,plante_morte)
                 gestion_plantes.affichage_plantes(plantes, plantes_vie, ferme)
                 break
             else :
