@@ -72,7 +72,7 @@ def main():
             if choix == 1:
                 print("-" * 140)
                 print("-" * 140)
-                plantes,plantes_vie = gestion_plantes.update_plantes(plantes,plantes_vie)
+                plantes,plantes_vie = gestion_plantes.update_plantes(plantes,plantes_vie,ferme)
                 gestion_plantes.affichage_plantes(plantes, plantes_vie, ferme)
                 break
             else :
