@@ -77,11 +77,9 @@ def améliorer(nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:i
             nb_or=nb_or-4 
             nb_marché_fermier_amélioré=nb_marché_fermier_amélioré+1
             return nb_or,nb_marché_fermier_amélioré
-            
-def afficher_bat(Map:list,niveau:int,type:str):
-    """doit prendre en argument le type de batiment et son niveau , la map puis prends en input la pos que le joueur veut et le met a jour dans la map"""
-    pass
+    
 
 
 
     
+
