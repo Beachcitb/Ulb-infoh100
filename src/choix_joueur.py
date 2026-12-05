@@ -3,7 +3,7 @@ import gestion_plantes
 import create_map #juste tempo pour les test
 import manage_bat #pour les test aussi
 """note générale de conception : si des valeurs invalides sont rentrer elle seront ignorée ou stopperont l'action du joueur, comme ca il peut arreter l'action si il a fait une fausse manip,donc j'utilise des for loop et non des while"""
-def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,Map:list,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int,nb_or):
+def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,Map:list,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int):
     """performe une fonction spécifique ex constuire un batiment etc.. en fonction du choix du joueur"""
     """si la fonction retourne 0 cela veut dire que c'est un arret brutal"""
     match choix:
@@ -13,7 +13,7 @@ def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoi
             améliorer_batiment(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré)
             return 2
         case "m":#magasin
-            choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier)
+            choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_aubergine,nb_robot)
             return 2
         case "a":#actions
             selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
@@ -22,7 +22,8 @@ def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoi
             return 1
         case _:
             print("valeur entré n'est pas valide")
-            action_selectionner(ui.afficher_action(),ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,Map:list,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int,nb_or)
+            action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,Map,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau)
+            return 2
 
 def selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or):
     """choix entre planter , arroser , cultiver, miner""" 
@@ -39,7 +40,7 @@ def selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,pla
             miner(nb_energie,nb_or,Map)
         case _:
             print("Choix invalide.")
-            selection_action()
+            selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
 
 def position_x_y(Map:list):
     hauteur = len(Map) #y
@@ -173,7 +174,7 @@ def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
 def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
     """gagne l'or de la plante et la retire du dictionnaire ,on peut cultiver une plante qui n'est pas mur mais on la retire jusye"""
     nb = -1
-    while nb < 0 and not(isinstance(nb,int)):
+    while nb < 0 or not(isinstance(nb,int)):
         try:
             nb= int(input("entrer le nombre de plante a cultiver : "))
         except:
@@ -198,6 +199,7 @@ def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
                 plantes.pop((x,y))
         except :
             print("valeur invalide , elle sera ignorée")
+    nb_energie -= nb
     return plantes,plantes_vie,nb_energie,nb_or
                     
 def miner(nb_energie,nb_or,Map:list):
@@ -212,7 +214,7 @@ def miner(nb_energie,nb_or,Map:list):
             print("valeur invalide")
     if nb*3 > nb_energie:
         print("vous n'avez pas asser d'energie")
-        return nb_energire,nb_or,Map
+        return nb_energie,nb_or,Map
     for i in range(nb):
         try :
             x = int(input("entrer la valeur x : "))
@@ -234,14 +236,14 @@ def miner(nb_energie,nb_or,Map:list):
             print("valeur invalide")
     return nb_energie - nb*3,nb_or,Map
 
-def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int):
+def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_aubergine:int,nb_robot:int):
     """choix entre achat batiment , robot, plante """
     choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante\nchoix: ')
     while choix != "b" and choix != "r" and choix != "p":
         print("La valeur est invalide")
         choix=input('Que voulez vous aquérir? Entrez "b" pour un batiment. Entrez "r" pour un robot. Entrez "p" pour une plante')
     if choix == "p":
-        nb_or,nb_aubegine,nb_courgette,nb_chou= achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou)
+        nb_or,nb_aubergine,nb_courgette,nb_chou= achat_plante(nb_or,nb_aubergine,nb_courgette,nb_chou)
     if choix =="b":
         achat_batiment(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier)
     if choix=="r":
