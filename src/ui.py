@@ -1,7 +1,7 @@
 """gére l'interface utilisateurs, les différents choix qu'il peut faire """
 import json 
 def explication():
-    print("bonjour , et bienvenue voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. elles sont en orange quand elle doivent etre arroser et en rouge quand elle doivent etre cultiver. attention une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plante et finir la partie si il y'en a 10 mortes. votre but : etre riche.")
+    print("bonjour , et bienvenue voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. elles sont en orange quand elle doivent etre arroser et en rouge quand elle doivent etre cultiver,si vous ne le faite pas au bon tours elle meurt. attention une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plante et finir la partie si il y'en a 10 mortes. votre but : etre riche.")
 
 def demander_difficulté():
     """demande la difficulté au joueur et verifie quel est valide"""
