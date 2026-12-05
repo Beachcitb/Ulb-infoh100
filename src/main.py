@@ -60,7 +60,7 @@ def main():
             print("-" * 140)
         print("Tour : ", tour)
         create_map.afficher_map(ferme)
-        print("Voici les informations pour ce tour : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette",nb_courgette)
+        print("Voici les informations pour ce tour : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
         print("Les robots vous permettent d'avoir",nb_robot,"énergie en plus pour ce tour")
         #events.events()       
         while True: #permet au joueur d'avoir plusieurs actions par tour
@@ -77,7 +77,7 @@ def main():
                 break
             else :
                 print("-" * 140)
-                print("Voici les informations après cette action : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ)
+                print("Voici les informations après cette action : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
                 gestion_plantes.affichage_plantes(plantes,plantes_vie,ferme)
                 create_map.afficher_map(ferme)
         
