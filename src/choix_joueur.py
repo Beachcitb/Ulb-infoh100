@@ -15,14 +15,14 @@ def action_selectionner(choix:str,ferme:list,nb_or:int,nb_puits:int,nb_réservoi
         case "m":#magasin
             choix_achat(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier)
             return 2
-            case "a":#actions
+        case "a":#actions
             selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or)
             return 2
         case "s":#stop du tour
             return 1
         case _:
             print("valeur entré n'est pas valide")
-            action_selectionner(ui.afficher_action())
+            action_selectionner(ui.afficher_action(),ferme:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int,nb_puits_amélioré:int,nb_réservoir_eau_amélioré:int,nb_marché_fermier_amélioré:int,nb_energie:int,Map:list,nb_aubergine,nb_courgette,nb_chou,plantes:dict,plantes_vie:dict,nb_eau:int,nb_or)
 
 def selection_action(Map,nb_eau,nb_energie,nb_courgette,nb_aubergine,nb_chou,plantes,plantes_vie,nb_or):
     """choix entre planter , arroser , cultiver, miner""" 
@@ -68,7 +68,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes:dict,p
     pos = []
     height = len(Map)
     length = len(Map[0])
-    while nb < 0 and not(isinstance(nb,int)):
+    while nb < 0 or not(isinstance(nb,int)):
         try :
             nb = int(input("Entrez le nombre de plante a planter: "))
         except:
@@ -83,7 +83,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes:dict,p
                 try:
                     choix_x = int(input("entrez la valeur en x(int) : "))
                     choix_y = int(input("entrez la valeur en y(int) : "))
-                    if Map[y][x] != ".":
+                    if Map[choix_y][choix_x] != ".":
                         print("Valeur impossible, elle sera ignorée. Il y a déjà quelque chose de placé ici.")
                         nb -= 1
                     else:
@@ -103,7 +103,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes:dict,p
                 try:
                     choix_x = int(input("entrez la valeur en x(int) : "))
                     choix_y = int(input("entrez la valeur en y(int) : "))
-                    if Map[y][x] != "."
+                    if Map[choix_y][choix_x] != ".":
                         print("valeur impossible , elle sera ignorée")
                         nb -= 1
                     else:
@@ -123,7 +123,7 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes:dict,p
                 try:
                     choix_x = int(input("entrez la valeur en x(int) : "))
                     choix_y = int(input("entrez la valeur en y(int) : "))
-                    if Map[y][x] != ".":
+                    if Map[choix_y][choix_x] != ".":
                         print("valeur impossible , elle sera ignorée")
                         nb -= 1
                     else:
@@ -139,14 +139,14 @@ def planter(Map:list,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes:dict,p
 
         case _:
             print("choix invalide")
-            return Map, nb_energie, nb_aubergine, nb_courgette, nb_chou, pos_baie, pos_or, plantes, plantes_vie
+            return Map, nb_energie, nb_aubergine, nb_courgette, nb_chou, plantes, plantes_vie
 
 #planter(create_map.create_map(),10,2,0,0,[()],[()],{},[()],{})               essai
     
 def arroser(plantes:dict,plantes_vie:dict,nb_eau,nb_energie):
     """remet la valeur de arrose a False"""
     nb_plante = -1
-    while nb_plante < 0 and not(isinstance(nb_plante,int)):
+    while nb_plante < 0 or not(isinstance(nb_plante,int)):
         try :
             nb_plante = int(input("Entrez le nombre de plante a arroser :"))
         except :
@@ -192,12 +192,12 @@ def cultiver(plantes:dict,plantes_vie:dict,nb_energie,nb_or):
                     nb_or += 4
                 elif tipe == "h" and cultivable:
                     nb_or += 5
-                elif tipe == "c" and cutlivable:
+                elif tipe == "c" and cultivable:
                     nb_or += 3
                 plantes_vie.pop((x,y))
                 plantes.pop((x,y))
-            except :
-                print("valeur invalide , elle sera ignorée")
+        except :
+            print("valeur invalide , elle sera ignorée")
     return plantes,plantes_vie,nb_energie,nb_or
                     
 def miner(nb_energie,nb_or,Map:list):
@@ -205,13 +205,14 @@ def miner(nb_energie,nb_or,Map:list):
     nb = -1
     length = len(Map[0])
     height = len(Map)
-    while nb < 0 and not(isinstance(nb,int)):
+    while nb < 0 or not(isinstance(nb,int)):
         try :
-            nb_plante = int(input("Entrez le nombre d'or / de baie a miner :"))
+            nb = int(input("Entrez le nombre d'or / de baie a miner :"))
         except :
             print("valeur invalide")
     if nb*3 > nb_energie:
         print("vous n'avez pas asser d'energie")
+        return nb_energire,nb_or,Map
     for i in range(nb):
         try :
             x = int(input("entrer la valeur x : "))
@@ -231,7 +232,7 @@ def miner(nb_energie,nb_or,Map:list):
                     print("vous ne pouvez pas miner a cette endroit")
         except :
             print("valeur invalide")
-    return nb_energie - nb*3,Map
+    return nb_energie - nb*3,nb_or,Map
 
 def choix_achat(Map:list,nb_or:int,nb_puits:int,nb_réservoir_eau:int,nb_marché_fermier:int):
     """choix entre achat batiment , robot, plante """
