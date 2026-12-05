@@ -73,7 +73,7 @@ def main():
             else :
                 print("-" * 140)
                 print("Voici les informations après cette action : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ)
-                gestion_plantes.affichage_plantes(plantes,plantes_vie,ferme)
+                ferme = gestion_plantes.affichage_plantes(plantes,plantes_vie,ferme)
                 create_map.afficher_map(ferme)
         
     
