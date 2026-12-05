@@ -69,7 +69,7 @@ def main():
         create_map.afficher_map(ferme)
         print("Voici les informations pour ce tour : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_engrais =",nb_engrais,"nb_robot =",nb_robot,"nb_champ =",nb_champ,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
         print("Les robots vous permettent d'avoir",nb_robot,"énergie en plus pour ce tour")
-        #events.events()       
+        nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré = events.events(nb_or,nb_engrais,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré,difficulté)       
         while True: #permet au joueur d'avoir plusieurs actions par tour
             choix,ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot=choix_joueur.action_selectionner(ui.afficher_action(),ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot)
             if choix == 0:
