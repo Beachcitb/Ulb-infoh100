@@ -20,14 +20,34 @@ def demander_seed():
     seed = input("Enter une seed , cela peut être n'importe quel type de valeur (integer, float, str...) : ")
     return seed
 
-def afficher_stat(fichier_json):
-    """affiche les informations """
-    info_gen = "Game avec difficulté : {difficulté} et seed : {seed}"
-    txt = "tu as pour ce tour: {nb_or} gold ,{nb_eau} d'unité d'eau,{nb_energie} d'énergie,{nb_engrais} unité d'engrais,{nb_robot} de robot qui travail pour toi"
+def afficher_stat(fichier_json,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot,nb_aubergine,nb_chou,nb_courgette,seed,difficulté):
+    print("Info générale : ")
+    print("\t seed = " ,seed)
+    print("\t difficulté = " ,difficulté)
+
+    print("-"*10)
+    print("Ressources :")
+    print("\t nb_eau = " ,nb_eau)
+    print("\t nb_or = " ,nb_or)
+    print("\t nb_energie = " ,nb_energie)
+    print("\t nb_chou = " ,nb_chou)
+    print("\t nb_aubergine = " ,nb_aubergine)
+    print("\t nb_courgette = " ,nb_courgette)
+    
+    print("-"*10)
+    print("Batiments : ")
+    print("\t nb_marché_fermier = " ,nb_marché_fermier)
+    print("\t nb_réservoir_eau = " ,nb_réservoir_eau)
+    print("\t nb_puits = " ,nb_puits)
+    print("\t nb_marché_fermier_amélioré = " ,nb_marché_fermier_amélioré)
+    print("\t nb_réservoir_eau_amélioré = " ,nb_réservoir_eau_amélioré)
+    print("\t ,nb_puits_amélioré = " ,,nb_puits_amélioré)
+    print("\t nb_robot = " ,nb_robot)
+
+    data = {"Ressources" : {"nb_eau" :nb_eau,"nb_or " :nb_or,"nb_energie " :nb_energie,"nb_chou  " :nb_chou, "nb_aubergine " :nb_aubergine, "nb_courgette":nb_courgette},"Info" : {"seed",seed,"difficulté",difficulté},"Batiments" : { "nb_marché_fermier " :nb_marché_fermier," nb_réservoir_eau " :nb_réservoir_eau," nb_puits " :nb_puits," nb_marché_fermier_amélioré  " ,nb_marché_fermier_amélioré: "nb_réservoir_eau_amélioré  " :nb_réservoir_eau_amélioré,"nb_puits_amélioré " :nb_puits_amélioré,"nb_robot" :nb_robot}}
+    """affiche les informations et les enregistre en fin de partie"""
     with open(fichier_json,"r",encoding="utf-8") as info :
-        """manque la structure du fichier json avec les quantité d'eau etc ..."""
-        print(info_gen.format(difficulté=difficulté,seed=seed))
-        print(txt.format(nb_or=nb_or,nb_eau=nb_eau,nb_energie=nb_energie,nb_engrais=nb_engrais,nb_robot=nb_robot))
+        json.dump(data,info)
 
 def afficher_action():
     """afficher les choix et construction possible , viendra plus tard"""
