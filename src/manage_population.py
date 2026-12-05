@@ -2,6 +2,8 @@
 
 def initialisation_nb_robot(difficulté):
     nb_robot=5-difficulté
+    return nb_robot
+    
     
 
 def énergie_robots(nb_energie:int,nb_robot:int):
