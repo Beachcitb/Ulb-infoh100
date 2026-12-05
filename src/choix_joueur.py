@@ -232,13 +232,13 @@ def miner(nb_energie,nb_or,Map:list):
             x = int(input("entrer la valeur x : "))
             y = int(input("entrer la valeur y : "))
             if x in range(length) and y in range(height):
-                if Map[y][x] == "#":
+                if Map[y][x] == "\033[33m#\033[0m":
                     nb_or += 1
                     Map[y][x] = "."
-                elif Map[y][x] == "@":
+                elif Map[y][x] == "\033[32m@\033[0m":
                     nb_energie += 4
                     Map[y][x] = "."
-                elif Map[y][x] == "§":
+                elif Map[y][x] == "\033[95m§\033[0m":
                     nb_energie += 20
                     nb_or += 10
                     Map[y][x] = "."
