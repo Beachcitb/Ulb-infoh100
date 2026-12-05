@@ -15,8 +15,9 @@ import gestion_plantes
 
 def main():
     """ce charge de tous mettre ensemble dans une boucle de jeux"""
-    #afficher_histoire.introduction("histoire_ecrite.txt")
-    #print("-" * 140)
+    afficher_histoire.introduction("histoire_ecrite.txt")
+    ui.explication()
+    print("-" * 140)
     tour=0 # Le jeu n'a pas encore commencé
     seed = ui.demander_seed()
     difficulté = ui.demander_difficulté()
