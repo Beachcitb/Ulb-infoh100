@@ -20,7 +20,7 @@ def demander_seed():
     seed = input("Enter une seed , cela peut être n'importe quel type de valeur (integer, float, str...) : ")
     return seed
 
-def afficher_stat(fichier_json,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot,nb_aubergine,nb_chou,nb_courgette,seed,difficulté):
+def afficher_stat(fichier_json,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot,seed,difficulté):
     print("Info générale : ")
     print("\t seed = " ,seed)
     print("\t difficulté = " ,difficulté)
