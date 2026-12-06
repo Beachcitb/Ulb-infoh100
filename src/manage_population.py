@@ -1,7 +1,10 @@
 """ gére la population , sont nombre ,sa survit , produit et consommation """
 
 def initialisation_nb_robot(difficulté):
-    nb_robot=5-difficulté
+    if difficulté == 1 or difficulté == 2:
+        nb_robot=2
+    else:
+        nb_robot=1
     return nb_robot
     
     
@@ -11,3 +14,4 @@ def énergie_robots(nb_energie:int,nb_robot:int):
     nb_energie=nb_energie+nb_robot
     return nb_energie
     
+
