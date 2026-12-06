@@ -1,7 +1,7 @@
 """gére l'interface utilisateurs, les différents choix qu'il peut faire """
 import json 
 def explication():
-    print("\nBonjour et bienvenue ! Voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. Elles sont en orange quand elles doivent être arrosé et en rouge quand elle doivent être cultivé,si vous ne le faite pas au bon tours elles meurent. Attention ! Une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plantes et finir la partie si il y'en a 10 mortes. Votre but : devenir le plus riche possible.")
+    print("Bonjour et bienvenue ! Voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. Elles sont en orange quand elles doivent être arrosé et en rouge quand elle doivent être cultivé,si vous ne le faite pas au bon tours elles meurent. Chaque robot que vous avez vous permet de gagner 1 énergie par tour et ainsi réalisé plus d'actions. Attention ! Une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plantes et finir la partie si il y'en a 10 mortes. Votre but : devenir le plus riche possible.")
 
 def demander_difficulté():
     """demande la difficulté au joueur et verifie quel est valide"""
