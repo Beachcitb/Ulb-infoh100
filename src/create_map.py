@@ -33,7 +33,7 @@ def create_map(difficulté:int=1):
     
 def afficher_map(Map:list):
     """permet d'afficher la map ainsi que les positions"""
-    print("Voici ta ferme : \033[33m#\033[0m représente l'or qui peut être miné, \033[32m@\033[0m les baies qui donnent de l'énergie par tour mais peuvent être détruite pour en gagner plus d'un coup.(Elles ne donnent plus alors d'énergie par tour)\n")
+    print("Voici ta ferme : \033[33m#\033[0m représente l'or (+1 or) qui peut être miné, \033[32m@\033[0m les baies d'énergie (+1 énergie) qui peuvent être miné \n")
     ligne = ""
     for j in range(len(Map[0])):#prends une ligne au hasard car de toute facon chaque lignes a la meme longeur     
         if j == 0:
@@ -50,3 +50,4 @@ def afficher_map(Map:list):
         print(ligne.rstrip())
         ligne = ""
     
+
