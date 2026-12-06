@@ -25,7 +25,7 @@ with open("ressources.json", "w", encoding="utf-8") as info:
 
 def main():
     """ce charge de tous mettre ensemble dans une boucle de jeux"""
-    afficher_histoire.introduction("histoire_ecrite.txt")
+    #afficher_histoire.introduction("histoire_ecrite.txt")
     ui.explication()
     print("-" * 140)
     tour=0 # Le jeu n'a pas encore commencé
@@ -40,7 +40,6 @@ def main():
     nb_eau=0
     nb_energie=0 
     nb_or=0
-    nb_champ=0
     nb_aubergine=0
     nb_courgette=0
     nb_chou=0
@@ -62,7 +61,7 @@ def main():
             break
         choix=2#permet de lancer la boucle au début (2=continuer)
         nb_or=manage_ressources.manage_or(nb_or,tour,nb_marché_fermier,nb_marché_fermier_amélioré)
-        nb_eau=manage_ressources.manage_eau(nb_eau,tour,nb_champ,nb_puits,nb_puits_amélioré)
+        nb_eau=manage_ressources.manage_eau(nb_eau,tour,nb_puits,nb_puits_amélioré)
         nb_energie=manage_population.énergie_robots(nb_energie,nb_robot)
         tour=tour + 1
         if tour == 1: #Juste pour marquer le début du premier tour, ensuit les ----- se feront à chaque fin de tour
@@ -70,7 +69,7 @@ def main():
             print("-" * 140)
         print("Tour : ", tour)
         create_map.afficher_map(ferme)
-        print("Voici les informations pour ce tour : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_robot =",nb_robot,"nb_champ =",nb_champ,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
+        print("Voici les informations pour ce tour : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_robot =",nb_robot,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
         print("Les robots vous permettent d'avoir",nb_robot,"énergie en plus pour ce tour")
         nb_or,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré = events.events(nb_or,nb_eau,nb_réservoir_eau,nb_réservoir_eau_amélioré,difficulté)       
         while True: #permet au joueur d'avoir plusieurs actions par tour
@@ -87,7 +86,7 @@ def main():
                 break
             else :
                 print("-" * 140)
-                print("Voici les informations après cette action : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_robot =",nb_robot,"nb_champ =",nb_champ,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
+                print("Voici les informations après cette action : nb_or =",nb_or,"nb_energie =",nb_energie,"nb_eau =",nb_eau,"nb_robot=",nb_robot,"nb_aubergine = ",nb_aubergine,"nb_chou = ",nb_chou,"nb_courgette = ",nb_courgette)
                 gestion_plantes.affichage_plantes(plantes,plantes_vie,ferme)
                 create_map.afficher_map(ferme)
         
