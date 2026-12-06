@@ -27,14 +27,7 @@ def is_or(case:tuple,Map:list):
 
 
 def manage_eau(nb_eau:int,tour:int,nb_champ:int,nb_puits:int,nb_puits_amélioré:int):
-    """
-    Gère la quantité d'eau au cours des tours : 
-    Selon ma vision chaque tour, "une eau" sera consommer par nb de champ sur la map.
-    Si quantité d'eau insuffisante pour alimenter tout les champs, le nb_eau reste identique et les champs n'avance pas de 1 tour dans leurs production (Reste à faire)
-    Lorsque construit, le batiment de puits permet d'augementer nb_eau de 1 chaque tour
-    L'événement de sécheresse réduit le nb d'eau et celui de pluie l'augmente selon les reservoirs d'eau (batiment) construits (Voir partie events)   
-    A revoir si idée différente et peut-être à preciser ce fontionnement dans l'intro du jeu pour le joueur
-    """
+    """gère la ressource d'eau selon les batiments"""
     if tour==0:#initialisation de la quantité d'eau
         nb_eau = random.randint(40,60)-5*difficulté #Commence par un nb élevé mais est à revoir selon le nb de champ que l'on voudrait que le joueur ait et nb de tours totales
     else:
@@ -47,7 +40,4 @@ def debut_energie():
     nb_energie=random.randint(5,10)-difficulté
     return nb_energie
 
-def debut_engrais():
-    """fonction qui génère la quantité d'engrais initialement. Celle ci peut changer avec l'événement : achat d'engrais"""
-    nb_engrais=random.randint(10,15)-2*difficulté
-    return nb_engrais
+
