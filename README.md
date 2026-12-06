@@ -26,7 +26,7 @@ Baie , emplacement prédéfinit qui permettent de gagner de l'énergie
 
 Actions : 
 
-Achat d'outil 
+améiloration de batiment
 
 Création de bâtiment 
 
@@ -54,9 +54,7 @@ Fin de partie :
 
 Si le joueur décide de finir la partie  
 
-Une certaine quantité d'or a été atteinte 
-
-Le joueur ne possède plus d'énergie et meurt 
+si trop de plante sont mortes
 
 Extensions : 
 
@@ -73,3 +71,4 @@ Organisation des taches, quelle partie du code doit être écrite en première
 Refactoring du code a près des erreurs , dans notre cas on a oublié d'utilisé json et on a donc du réécrire une partie du code 
 
 Diagramme d'architecture : 
+disponible en version pdf
