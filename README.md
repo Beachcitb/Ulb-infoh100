@@ -1,75 +1,24 @@
-Univers :  
+Univers   
+Le jeu est centré sur la gestion d’une ferme moderne. Le joueur ayant perdu sa mémoire se réveille et doit trouver un moyen de mettre en marche la ferme qu’il possède. La victoire ne se définit pas par l’atteinte d’un objectif particulier. C’est une boucle de jeu infinie dans lequel le joueur doit tenter de gagner le plus de pièces d’or tout en construisant des bâtiments, faisant attention aux ressources et s’occupant des plantes qu’il décide de faire pousser possibles.
 
-Une ferme moderne gérer par un humain amnésique 
+Ressources 
+Pour réussir à faire fonctionner sa ferme, le joueur a sept ressource à gérer lors d’une partie. Les pièces d’or (nb_or) lui permettent surtout d’acheter des plantes et des bâtiments. Lorsque le joueur parvient à faire pousser une des trois plantes possibles entièrement, il peut cultiver la plante pour récupérer une certaine somme selon le type de plante. Dès le début du jeu, des pépites d’or apparaissent sur la map. Le joueur peut décider de les miner pour obtenir des pièces d’or également. L’énergie (nb_energie) représente la quantité d’action que le joueur peut réaliser lors d’un tour. Les robots ouvriers, qui peuvent être achetés, permettent de gagner de l’énergie par tour. Similaire au mécanisme des pépites d’or, des baies d’énergie, en quantité plus faible, sont présentes sur la map et peuvent être minées également. Enfin la quantité d’eau (nb_eau) permet au joueur d’arroser ses plantes sans quoi il ne peut pas les faire pousser et récupérer l’or recherché.  Au cours du jeu, il est également possible de voir la quantité de chou, d’aubergine et de courgette possédée à un certain moment. Une idée de conception était que chaque partie soit différente et donc la plupart des ressources sont générées de manière aléatoire en début de partie selon la difficulté choisie.  Seul le nombre des plantes est défini à 0 en début de partie indépendamment de celle-ci. 
 
-Ressources : 
+Bâtiments  
+Pour aider à faire pousser les plantes et à gérer les ressources. Le joueur a la capacité de construire trois types de bâtiments. Le puits coûte une pièce d’or pour se construire et apporte au joueur cinq quantités d’eau par tour. Le réservoir d’eau coûte deux pièces d’or et permet d’obtenir la moité de l’eau en plus lors de l’événement pluie. Enfin le marché fermier a besoin de cinq pièces d’or pour se construire et il en apporte une à chaque tour. Chaque bâtiment une fois construit est représenté par une lettre minuscule (« p », « r », « m ») sur la map. Tous les bâtiments peuvent être améliorés à un deuxième niveau et sont alors représentés par une lettre majuscule sur la map. Le puits coûte une pièce pour être amélioré et va alors produire six quantités d’eau en plus par tour. Le réservoir lui en coûte deux et apporte dix quantités d’eau en plus à chaque événement de pluie. Enfin l’amélioration du marché fermier coûte quatre pièces pour se faire et va apporter une pièce d’or en plus.
 
-Or 
+Actions  
+Cinq actions sont proposées à chaque tour. L’utilisateur peut décider de terminer la partie, ce qui lui affichera les statistiques du jeu. Il peut aussi passer au tour suivant. Une option spéciale existe également pour améliorer les bâtiments. Les deux dernières options ouvrent chacune des choix différents pour le joueur.  Celui-ci peut décider de visiter le magasin ce qui lui permettra d’acheter des bâtiments à placer sur la map, d’acheter des plantes ou des robots. Il peut aussi décider de faire une action ce qui lui ouvrera un choix entre planter, arroser, cultiver ou miner. La connexion entre différente fonctions et fichiers est expliqué plus en détail dans le diagramme d’architecture en fin de document.
 
-Engrais 
 
-Eau 
+Evénements
+Trois événements aléatoires peuvent se produire lors du jeu. A chaque tour il y a une probabilité d’un tiers qu’un fermier propose à l’utilisateur de jouer à un jeu de chance qui peut soit lui faire gagner ou lui faire perdre quelques pièces. Ensuite, il y a aussi une chance sur trois que le joueur se voit soit gagner une quantité d’eau grâce à une pluie soit en perdre à cause d’une sécheresse. Les gains ou les pertes sont définis de manière aléatoire avec un impact de la difficulté choisie également.
 
-Énergie 
+Conditions de victoire et de défaite
+Le jeu est une boucle infinie et il n’y a pas de condition de victoire spécifiquement définie. Le but précisé en introduction est de générer le plus d’or possible, mais le joueur garde une liberté de développer sa ferme de la manière qu’il préfère. Il existe tout de même des conditions qui lui font perdre. Le joueur perd la partie si plus de dix plantes meurent lors du jeu. Il perd également si exceptionnellement les quantités de ressources d’eau, d’or et d’énergie s’épuisent, mais dans un cas normal, le programme se charge à ce que cela n’arrive pas. Le score final affiche comme information générale la seed et la difficulté choisie. Les sept ressources sont précisées encore une fois. Les bâtiments construits et améliorés sont aussi affichés. Enfin, le nb de plantes mortes est dévoilé. Le joueur peut à tout moment décider de terminer sa partie ce qui lui affichera le score.
 
-Robot ouvrier 
+Extensions 
+Les extensions principales consistent en l’ajout de couleur ANSI pour représenter les pépites d’or et les baies d’énergie sur la map comme les plantes lorsqu’elles ont besoin d’être arrosées ou cultivées. Les difficultés différentes proposés au joueur et ayant un impact sur la définition des ressources ainsi que des événements peuvent aussi être considérées comme extension.
 
-Bâtiments : 
-
-Puit, gain d'eau 
-
-Maison de charge, plus d'ouvrier robot disponible 
-
-Composte, créer de l'engrais 
-
-Baie , emplacement prédéfinit qui permettent de gagner de l'énergie 
-
-Actions : 
-
-Achat d'outil 
-
-Création de bâtiment 
-
-récolte 
-
-Arroser 
-
-Miner 
-
-Fin de partie 
-
-Fin de tour 
-
-Événements : 
-
-Sécheresse, perte d'eau  
-
-Pluie , gain d'eau 
-
-Marché (pour achat d'engrais) 
-
-Tornade , destruction de la ferme 
-
-Fin de partie : 
-
-Si le joueur décide de finir la partie  
-
-Une certaine quantité d'or a été atteinte 
-
-Le joueur ne possède plus d'énergie et meurt 
-
-Extensions : 
-
-Baies magiques qui apparait si la postions d'or est la même qu'une postions de baies, la miné avec un outil spéciale débloque une fin spéciale 
-
-Choix de la difficulté qui aura un impact sur le nombre de ressources et les impacts des évènements  
-
-Défis : 
-
-Travail en équipe, car chacun possède son rythme (et des séries différentes) et ses compétences. 
-
-Organisation des taches, quelle partie du code doit être écrite en première 
-
-Refactoring du code a près des erreurs , dans notre cas on a oublié d'utilisé json et on a donc du réécrire une partie du code 
-
-Diagramme d'architecture : 
+Défis 
+Les principaux défis se résument au travail en équipe, car chacun possède son rythme et ses heures de travail. Le fait d’être en séries différentes a aussi rendu le début du jeu un peu plus dur surtout pour le premier TP après les MOOC. Chacun a également des idées différentes pour le projet et il fallait s’assurer d’avoir une vision similaire lors de la réalisation d’une tâche. L’organisation de ces différentes, tâches fut aussi compliquée au début surtout. Il fallait décider quoi faire en premier et comment le faire pour pouvoir le lier au reste par la suite. Enfin l’utilisation des fichiers JSON ne fut pas simple.
