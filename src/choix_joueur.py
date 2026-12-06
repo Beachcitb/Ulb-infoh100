@@ -324,7 +324,7 @@ def achat_marché_fermier(nb_or:int,nb_marché_fermier:int):
 
 def achat_batiment(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
     """fonction qui permet de acheter et placer les bâtiments"""
-    texte = "Quelle bâtiment voulez vous construire?\npuits : appuyer sur (p)\nréservoir_eau : appuyer sur (r)\nmarché_fermier : appuyer sur (m)\nchoix:"
+    texte = "Quelle bâtiment voulez vous construire?\npuits (cout : 1or / effet : +1 eau par tour) : appuyer sur (p)\nréservoir_eau (cout : 2or / effet : lors de l'événement 'pluie' vous obtenez la moitié de l'eau apporter par la pluie en plus )  : appuyer sur (r)\nmarché_fermier (cout : 5or / effet : +1or par tour ) : appuyer sur (m)\nchoix:"
     bat = input(texte)
     while bat not in ("p","r","m"):
         print("La valeur entré n'est pas valide")
@@ -387,7 +387,7 @@ def améliorer_batiment(Map,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,
                     
 def achat_plante(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_puits_amélioré,nb_réservoir_eau_amélioré,nb_marché_fermier_amélioré,nb_energie,nb_aubergine,nb_courgette,nb_chou,plantes,plantes_vie,nb_eau,nb_robot):
     """propose différent type de plante avec différente propriété"""
-    print("Choisissez la plante à acheter:  \n -courgette :  \"c \" , 1 Or d'achat ,arroser tous les 2 tours ,3 or à la fin aprés l'avoir cultivé au 5 éme tour \n -choux:  \" h \"  2 Or d'achat, arroser tous les tours, 5 or à la fin aprés l'avoir cultivé  après 3 tours  \n -aubergine : \" a \"  3 or , pas d'eau nécéssaire , cultivable après 5 tours et gagne 4 or  \n -haricot magique , effet inconnu,lettre de selection inconnu,100 or   \n")
+    print("Choisissez la plante à acheter:  \n -courgette :  \"c \" , 1 Or d'achat ,arroser tous les 2 tours ,+3 or à la fin, cultivé au 5 éme tour \n -choux:  \" h \"  2 Or d'achat, arroser tous les tours, +5 or à la fin, cultivé  après 3 tours  \n -aubergine : \" a \"  3 Or d'achat, pas d'eau nécéssaire , +4 Or à la fin, cultivé après 5 tours  \n -haricot magique , effet inconnu,lettre de selection inconnu,100 or   \n")
     
     choix = input("Faite votre choix : ")
     try :
@@ -435,3 +435,4 @@ def achat_plante(ferme,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermier,nb_pu
         
 
         
+
