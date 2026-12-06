@@ -53,7 +53,7 @@ def afficher_stat(fichier_json,nb_or,nb_puits,nb_réservoir_eau,nb_marché_fermi
 
 def afficher_action():
     """afficher les choix et construction possible , viendra plus tard"""
-    print("Si vous voulez voir le magasin (bâtiment,robots,plantes) : appuyez sur \"m\"\nSi vous voulez améliorer un batiment : appuyez sur \"b\"\nSi vous voulez faire une action(planter/ utiliser de l'engrais..) : appuyez sur \"a\" \nSi vous voulez stopper le tour : appuyez sur \"s\" \nSi vous voulez finir la partie : appuyez sur \"f\" \n")
+    print("Si vous voulez voir le magasin (bâtiment,robots,plantes) : appuyez sur \"m\"\nSi vous voulez améliorer un batiment : appuyez sur \"b\"\nSi vous voulez faire une action(planter/arroser/cultiver/miner) : appuyez sur \"a\" \nSi vous voulez stopper le tour : appuyez sur \"s\" \nSi vous voulez finir la partie : appuyez sur \"f\" \n")
     return input("choix : ")
 
 
