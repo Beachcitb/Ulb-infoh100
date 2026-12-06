@@ -29,7 +29,7 @@ def is_or(case:tuple,Map:list):
 def manage_eau(nb_eau:int,tour:int,nb_puits:int,nb_puits_amélioré:int):
     """gère la ressource d'eau selon les batiments"""
     if tour==0:#initialisation de la quantité d'eau
-        nb_eau = random.randint(25,35)-5*difficulté #Commence par un nb élevé mais est à revoir selon le nb de champ que l'on voudrait que le joueur ait et nb de tours totales
+        nb_eau = random.randint(15,30)-5*difficulté #Commence par un nb élevé mais est à revoir selon le nb de champ que l'on voudrait que le joueur ait et nb de tours totales
     else:
         nb_eau = nb_eau + 5*nb_puits + 6*nb_puits_amélioré
     return nb_eau
