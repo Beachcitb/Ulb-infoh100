@@ -25,7 +25,7 @@ with open("ressources.json", "w", encoding="utf-8") as info:
 
 def main():
     """ce charge de tous mettre ensemble dans une boucle de jeux"""
-    #afficher_histoire.introduction("histoire_ecrite.txt")
+    afficher_histoire.introduction("histoire_ecrite.txt")
     ui.explication()
     print("-" * 140)
     tour=0 # Le jeu n'a pas encore commencé
