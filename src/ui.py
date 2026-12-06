@@ -1,7 +1,7 @@
 """gére l'interface utilisateurs, les différents choix qu'il peut faire """
 import json 
 def explication():
-    print("bonjour , et bienvenue voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. elles sont en orange quand elle doivent etre arroser et en rouge quand elle doivent etre cultiver,si vous ne le faite pas au bon tours elle meurt. attention une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plante et finir la partie si il y'en a 10 mortes. votre but : etre riche.")
+    print("\nBonjour et bienvenue ! Voici ce que vous devez faire : acheter , planter ,arroser et maintenir les plantes en vie. Elles sont en orange quand elles doivent être arrosé et en rouge quand elle doivent être cultivé,si vous ne le faite pas au bon tours elles meurent. Attention ! Une mauvaise gestion de l'energie et de l'eau peut causer la mort de beaucoup de plantes et finir la partie si il y'en a 10 mortes. Votre but : devenir le plus riche possible.")
 
 def demander_difficulté():
     """demande la difficulté au joueur et verifie quel est valide"""
@@ -55,4 +55,5 @@ def afficher_action():
     """afficher les choix et construction possible , viendra plus tard"""
     print("Si vous voulez voir le magasin (bâtiment,robots,plantes) : appuyez sur \"m\"\nSi vous voulez améliorer un batiment : appuyez sur \"b\"\nSi vous voulez faire une action(planter/ utiliser de l'engrais..) : appuyez sur \"a\" \nSi vous voulez stopper le tour : appuyez sur \"s\" \nSi vous voulez finir la partie : appuyez sur \"f\" \n")
     return input("choix : ")
+
 
